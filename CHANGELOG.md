@@ -1,5 +1,23 @@
 # CHANGELOG — Falaut
 
+## v16.0.0 — 2026-12-02 · Novo visual: verde-floresta, dourado e creme
+
+**Onde está:** site inteiro (index.html) + sw.js.
+
+**O que mudou**
+- **Cores da marca de volta:** o fundo azul-marinho virou verde-floresta (#0E2A1B), o laranja virou dourado (#C9A227), o texto creme (#EDE6D6) e o vermelho-tijolo (#B33A2E). A troca foi feita nas variáveis do `:root` e em todas as cores fixas (rgba) do CSS e do JS, então cartões, toasts, modais e confetes seguem a mesma paleta.
+- **Fontes novas:** títulos e textos em **Poppins**; a frase em alemão/inglês do topo (o `<em>` do h1) agora aparece menor, em **Instrument Serif** itálico dourado, numa linha própria. Etiquetas que usavam fonte mono também passaram pra Poppins.
+- **Topo mais limpo:** o "Portão 1 · Embarque" (grupo do WhatsApp) saiu de cima do título e foi pra logo abaixo dos botões "Quero testar agora" / "ver os 4 níveis", numa faixa discreta. Continua com o mesmo id `#grupo`, então links antigos pra `#grupo` funcionam.
+- **Botões:** "afundam" ao toque (`scale(0.97)`), curvas de animação mais firmes, sem pulinho no hover; o botão fantasma virou um botão com borda.
+- **Elementos flutuantes:** a aba lateral "Avatar" sumiu — o editor de avatar abre clicando no avatar do card de perfil (ou pelo botão "editar avatar" de sempre). O card de perfil da direita só aparece em telas a partir de 1400 px; entre 901 e 1399 px aparece o botão redondo da conta no canto. O botão de bug ficou menor e mais discreto.
+- **Acessibilidade:** respeita "reduzir movimento" do sistema; o avatar clicável funciona com teclado (Enter/Espaço).
+
+**O que NÃO mudou:** textos, traduções (pt/en/es/de), login/Supabase, Stripe, lição do dia, ofensiva, ligas, gramática, PWA — só a camada visual.
+
+**Como funciona:** as regras novas estão num bloco no fim do `<style>` marcado `v16.0.0 — novo visual`, que vence as regras antigas. Pra desfazer algo pontual, é só apagar a linha correspondente nesse bloco.
+
+**PWA:** `CACHE_VERSION` do sw.js subiu pra `falaut-v16.0.0`, então quem instalou o app recebe o visual novo.
+
 ## v15.5.1 — 2026-11-28 · Trilha de português 100% em espanhol
 
 **Onde está:** site inteiro, quando o idioma do site é **Español** e a pessoa escolhe aprender **português** (🇧🇷).
