@@ -6,7 +6,7 @@
 <title>Falaut — Alemão, inglês e português de verdade, sem sala de aula</title>
 
 <!-- ============================================================
-     Falaut PWA  v16.0.0
+     Falaut PWA  v16.0.1
      Cole este bloco no <head> do index.html, logo depois do <title>.
      ============================================================ -->
 
@@ -1512,6 +1512,32 @@
   @media (prefers-reduced-motion: reduce){
     .btn-primary:active, .nav-cta:active, .gate-btn:active, button:active{ transform:none; }
   }
+  /* ============ v16.0.1 — editor de avatar sempre com saída ============ */
+  .avatar-drawer{ padding:0 22px; padding-bottom:0; display:flex; flex-direction:column; }
+  .avatar-drawer-head{
+    position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:12px;
+    margin:0 -22px 16px; padding:calc(14px + env(safe-area-inset-top, 0px)) 16px 12px 22px;
+    background:var(--ink-soft); border-bottom:1px solid var(--line);
+  }
+  .avatar-drawer-head .avatar-drawer-title{ margin:0; }
+  .avatar-drawer-close{
+    position:static; width:44px; height:44px; flex-shrink:0; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(237,230,214,0.08); border:1px solid rgba(237,230,214,0.18);
+    color:var(--paper); font-size:1.1rem; cursor:pointer;
+  }
+  .avatar-drawer-close:hover{ background:rgba(237,230,214,0.16); }
+  .avatar-drawer-foot{
+    position:sticky; bottom:0; z-index:2; margin:20px -22px 0; padding:14px 22px calc(14px + env(safe-area-inset-bottom, 0px));
+    background:var(--ink-soft); border-top:1px solid var(--line); margin-top:auto;
+  }
+  #avatar-picker-rows{ padding-bottom:8px; }
+  .avatar-drawer-done{
+    display:block; width:100%; background:var(--amber); color:var(--ink); border:none; border-radius:100px;
+    padding:14px 16px; font-family:var(--body); font-weight:700; font-size:0.95rem; cursor:pointer;
+  }
+  .avatar-drawer-backdrop{ position:fixed; inset:0; z-index:1090; background:rgba(0,0,0,0.45); }
+  .avatar-drawer-backdrop[hidden]{ display:none; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1600,11 +1626,17 @@
 
 <button class="avatar-drawer-tab" id="avatar-drawer-tab" title="Editar avatar" data-i18n-title="editAvatar">🎨<span data-i18n="avatar">Avatar</span></button>
 
-<div class="avatar-drawer" id="avatar-drawer">
-  <button class="avatar-drawer-close" id="avatar-drawer-close" aria-label="Fechar" data-i18n-aria="close">✕</button>
-  <h4 class="avatar-drawer-title" data-i18n="editAvatar">Editar avatar</h4>
+<div class="avatar-drawer-backdrop" id="avatar-drawer-backdrop" hidden></div>
+<div class="avatar-drawer" id="avatar-drawer" role="dialog" aria-modal="true" aria-labelledby="avatar-drawer-title">
+  <div class="avatar-drawer-head">
+    <h4 class="avatar-drawer-title" id="avatar-drawer-title" data-i18n="editAvatar">Editar avatar</h4>
+    <button class="avatar-drawer-close" id="avatar-drawer-close" type="button" aria-label="Fechar" data-i18n-aria="close">✕</button>
+  </div>
   <div class="avatar-drawer-preview" id="avatar-drawer-preview"></div>
   <div id="avatar-picker-rows"></div>
+  <div class="avatar-drawer-foot">
+    <button class="avatar-drawer-done" id="avatar-drawer-done" type="button" data-i18n="avDone">✓ Pronto, salvar</button>
+  </div>
 </div>
 
 
@@ -2641,7 +2673,7 @@
 <footer>
   <div class="wrap">
     <div class="footer-top">
-      <div class="logo">fala<span>ut</span> <span class="version-tag">v16.0.0</span></div>
+      <div class="logo">fala<span>ut</span> <span class="version-tag">v16.0.1</span></div>
       <p class="lang-de" data-i18n="footerTaglineDe">Feito por um brasileiro que vive há mais de 7 anos na Alemanha.</p>
       <p class="lang-en" data-i18n="footerTaglineEn">Feito pra quem já cansou do inglês de laboratório.</p>
         <p class="lang-pt" data-i18n="footerTaglinePt">Made by a Brazilian who wants to show you real Portuguese.</p>
@@ -2816,20 +2848,60 @@ window.FalautVoz = (function(){
     return (cache[locale] = doIdioma[0]);
   }
 
-  function falarAgora(text, o){
+  // v16.0.1: correções de "não sai som"
+  //  • guarda a fala numa variável global (o Chrome apagava a fala da memória no meio
+  //    e o botão ficava travado em "tocando…" sem som)
+  //  • se uma voz online (Google/Natural) der erro, tenta de novo com uma voz do aparelho
+  //  • iPhone: falar logo depois de cancelar às vezes engolia a fala — agora espera um instante
+  //  • trava de segurança: se nada terminar em 15 s, libera o botão
+  let atual = null;
+  function vozLocal(locale){
+    const fam = norm(locale).split('-')[0];
+    const locais = vozes.filter(v => norm(v.lang).startsWith(fam) && v.localService !== false && !RUINS.test(v.name || ''));
+    return locais.find(v => norm(v.lang) === norm(locale)) || locais[0] || null;
+  }
+  function falarAgora(text, o, tentativa){
     try{
+      const ocupado = synth.speaking || synth.pending;
       synth.cancel();
       if(synth.paused) synth.resume();            // Chrome às vezes fica "pausado"
       const u = new SpeechSynthesisUtterance(text);
       u.lang = o.locale || 'de-DE';
       u.rate = o.rate || 0.95;
       u.pitch = 1;
-      const v = pick(u.lang);
+      u.volume = 1;
+      const v = tentativa ? vozLocal(u.lang) : pick(u.lang);
       if(v) u.voice = v;
-      if(o.onend) u.onend = o.onend;
-      if(o.onerror) u.onerror = o.onerror;
-      synth.speak(u);
+      let acabou = false;
+      const seguranca = setTimeout(() => { if(!acabou){ acabou = true; if(o.onend) o.onend(); } }, 15000);
+      u.onend = () => { if(acabou) return; acabou = true; clearTimeout(seguranca); atual = null; if(o.onend) o.onend(); };
+      u.onerror = (e) => {
+        if(acabou) return;
+        const motivo = e && e.error;
+        if(motivo === 'interrupted' || motivo === 'canceled'){ acabou = true; clearTimeout(seguranca); return; }
+        // voz online falhou (sem internet, bloqueio…) → tenta uma voz do próprio aparelho
+        if(!tentativa && v && v.localService === false && vozLocal(u.lang)){
+          acabou = true; clearTimeout(seguranca);
+          return falarAgora(text, o, 1);
+        }
+        acabou = true; clearTimeout(seguranca); atual = null;
+        if(o.onerror) o.onerror(e);
+      };
+      atual = u; window.__falautFala = u;
+      if(ocupado) setTimeout(() => synth.speak(u), 80); else synth.speak(u);
     }catch(e){ if(o.onerror) o.onerror(e); }
+  }
+
+  // iPhone: a voz só é liberada se for chamada direto de um toque. Este "desbloqueio"
+  // roda no primeiro toque em qualquer botão de áudio, aí as falas seguintes
+  // (inclusive a reserva quando o mp3 falha) já saem com som.
+  let desbloqueado = false;
+  function desbloquear(){
+    if(!synth || desbloqueado) return;
+    desbloqueado = true;
+    try{ const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); }catch(e){}
+    // Safari 16.4+: deixa o áudio da página tocar mesmo com o iPhone no modo silencioso
+    try{ if(navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
   }
 
   function speak(text, opts){
@@ -2840,7 +2912,7 @@ window.FalautVoz = (function(){
     esperar().then(() => falarAgora(text, o));
   }
 
-  return { pick, speak, ready: esperar };
+  return { pick, speak, ready: esperar, unlock: desbloquear };
 })();
 
 </script>
@@ -4840,10 +4912,10 @@ window.FalautVoz = (function(){
   /* v15.5.1: trilha de português traduzida pro espanhol (antes caía no inglês) */
   Object.assign(I18N_STRINGS.es, {"heroEyebrowPt": "Práctica de conversación en portugués de Brasil", "heroTitlePt": "El portugués que te enseñan para el examen. <em>Não o que está no livro – mas o que a vida real te joga.</em>", "heroSubPt": "La mayoría de las apps te enseñan un portugués de libro, lento y educado. Brasil no suena así. Aquí entrenas el portugués de Brasil de verdad, hecho por un brasileño, para el trabajo, los viajes, la familia y los amigos: con acento carioca, paulista y nordestino, ruido de la calle y gente que te corta a mitad de la frase.", "quizStep1QPt": "¿Cuál es tu mayor desafío con el portugués?", "quizOpt1SotaquePt": "Entender los acentos de Brasil", "quizOpt1EnvolvimentoPt": "Hablar con amigos, familia o pareja", "quizOpt1EntrevistaPt": "Trabajar con brasileños", "quizOpt1TrabalhoPt": "Viajar o mudarme a Brasil", "quizStep2QPt": "¿Cómo está tu portugués hoy?", "quizOpt2Level1Pt": "Principiante total", "quizOpt2Level2Pt": "Me defiendo con lo básico", "quizOpt2Level3Pt": "Intermedio, pero me pierdo cuando hablan rápido", "quizResultTitlePt": "Nivel sugerido para ti:", "dynQuizDescPt": "Según lo que respondiste, te sugerimos enfocarte en {focus}.", "dynQuizFocusFallbackPt": "situaciones variadas del día a día", "dynQuizSummaryPt": "✓ Nivel {level} sugerido — enfoque en {focus}", "compLedePt": "La mayoría de las apps te entrenan para un portugués que solo existe dentro de la app: muchas veces el de Portugal, y siempre lento. La diferencia aquí es lo que pasa cuando un brasileño habla rápido, se come la mitad de las sílabas o tiene un acento que nunca oíste.", "compLabTitlePt": "App de laboratorio", "compLabLi1Pt": "Voz sintética, ritmo perfecto", "compLabLi2Pt": "Un solo acento, muchas veces de Portugal", "compLabLi3Pt": "Silencio total de fondo", "compLabLi4Pt": "\"Você está\", nunca \"cê tá\"", "compLabLi5Pt": "El mismo ejercicio se repite igual", "compRealLi1Pt": "Habla brasileña real, con jerga y ritmo", "compRealLi2Pt": "Río, São Paulo, el Nordeste, el Sur: tú eliges", "compRealLi3Pt": "Autobús, playa, panadería, almuerzo familiar", "compRealLi4Pt": "Interrupciones y gente hablando a la vez", "compRealLi5Pt": "Un escenario nuevo en cada conversación", "level1TitlePt": "Lento y claro", "level1DescPt": "Habla pausada, vocabulario sencillo y acento brasileño neutro. Ideal para acostumbrar el oído al portugués.", "level1Tag1Pt": "ritmo lento", "level1Tag2Pt": "sin ruido", "level1Tag3Pt": "1 acento", "level1AudioBtnPt": "🔊 Escuchar ejemplo", "level2TitlePt": "Ritmo natural", "level2DescPt": "La conversación fluye a velocidad real, con \"tô\", \"pra\", \"cê\" y jerga del día a día.", "level2Tag1Pt": "ritmo normal", "level2Tag2Pt": "jerga ligera", "level2Tag3Pt": "2 acentos", "level2AudioBtnPt": "🔊 Escuchar ejemplo", "level3TitlePt": "Acentos y ambiente", "level3DescPt": "Entran los acentos regionales (carioca, nordestino, gaúcho) con sonido de fondo: panadería, autobús, mercado callejero.", "level3Tag1Pt": "varios acentos", "level3Tag2Pt": "ruido ligero", "level3AudioBtnPt": "🔊 Escuchar ejemplo", "level4TitlePt": "Calle de verdad", "level4DescPt": "Interrupciones, todos hablando a la vez, mucho ruido de fondo. Lo más cerca que una app llega a un almuerzo familiar brasileño.", "level4Tag1Pt": "interrupciones", "level4Tag2Pt": "ruido fuerte", "level4Tag3Pt": "acentos fuertes", "level4AudioBtnPt": "🔊 Escuchar ejemplo (con interrupción)", "step1TitlePt": "Tú eliges el escenario", "step1DescPt": "Pedir en una padaria, charlar con la familia de tu pareja, una llamada de trabajo con un equipo brasileño: el escenario nunca se repite igual.", "faqKickerPt": "Preguntas frecuentes", "faqTitlePt": "Antes de decidir, te respondo lo que todo el mundo pregunta.", "faqQ1Pt": "¿Portugués de Brasil o de Portugal?", "faqA1Pt": "De Brasil, el que hablan más de 200 millones de personas. De vez en cuando vas a oír un acento de Portugal para que no te sorprenda, pero todo lo que aprendes aquí es como se habla de verdad en Brasil.", "faqQ2Pt": "¿Puedo cancelar cuando quiera?", "faqA2Pt": "Sí, cuando quieras, sin penalización. Tienes una garantía completa de 14 días (derecho de desistimiento de la UE) y una garantía extra: si el desarrollo se retrasa bastante, te devolvemos el dinero incluso fuera de ese plazo. Detalles en la <a href=\"/reembolso.html\">política de reembolso</a>.", "faqQ3Pt": "¿Quién está detrás de esto?", "faqA3Pt": "Yo, Wagner, un brasileño de João Pessoa que ha vivido en Suiza, el Reino Unido, España, Portugal y ahora Alemania. Aprendí idiomas a la fuerza, directo de la vida real. Ahora quiero enseñarte el portugués como lo hablan de verdad los brasileños. Respondo personalmente cada correo.", "faqQ4Pt": "¿En qué se diferencia de Duolingo?", "faqA4Pt": "Duolingo enseña frases sueltas sin contexto de la vida real. Falaut se centra en situaciones que de verdad vas a vivir en Brasil (la panadería, el autobús, el asado familiar, una llamada de trabajo) con una dificultad que sube de verdad: acentos, ruido, interrupciones.", "faqQ5Pt": "¿Mi progreso se sincroniza entre dispositivos?", "faqA5Pt": "Sí. Crea una cuenta gratis (con el botón ☁️) y tu XP, tu racha y la gramática estudiada quedan guardados en la nube, en cualquier dispositivo.", "pricingKickerPt": "Elige tu plan", "pricingTitlePt": "No vamos a cobrar a quien no puede pagar.", "price1KickerPt": "Gratis", "price1SubPt": "Para quien quiere probar sin compromiso, o simplemente no puede pagar ahora.", "price1Li1Pt": "Niveles 1 y 2 (lento y claro + ritmo del día a día)", "price1Li3Pt": "Racha diaria, XP y una palabra al día", "price1CtaPt": "Empezar gratis", "price2FeaturedTagPt": "El más popular", "price2KickerPt": "Fundador", "price2WasPt": "desde <span class=\"pricing-was-amount\">€25</span>/mes después del lanzamiento", "price2PeriodPt": "/mes", "price2SubPt": "Precio congelado mientras sigas suscrito; sube para todos los que entren después del lanzamiento.", "price2Li1Pt": "Los 4 niveles + nivel infinito sin fin", "price2Li2Pt": "Ruta de gramática completa hasta C2 + palabra de jerga extra cada día", "price2Li3Pt": "Todos los acentos: carioca, paulista, nordestino, gaúcho", "price2Li4Pt": "Un escenario que nunca se repite", "price2CtaPt": "Asegurar este precio", "price3KickerPt": "Anual", "price3WasPt": "desde <span class=\"pricing-was-amount\">€249</span>/año después del lanzamiento", "price3PeriodPt": "/año", "price3SubPt": "Pagas 12 meses y el 13.º es gratis: sale a menos de €13/mes. Se renueva automáticamente cada año.", "price3Li1Pt": "Todo lo del plan Fundador", "price3Li2Pt": "1 mes extra cada año (13 meses de acceso)", "price3Li3Pt": "Acceso a todas las actualizaciones futuras", "price3Li4Pt": "Máxima prioridad en la fila del lanzamiento", "price3CtaPt": "Quiero el plan anual", "ctaKickerPt": "¿Todavía lo estás pensando?", "ctaTitlePt": "Deja tu correo y recibe consejos de portugués de Brasil de verdad, sin rodeos.", "ctaLedePt": "Te enviamos frases del día a día, jerga y ejercicios, y eres la primera persona en enterarte cuando salga algo grande en la app.", "ctaEmailPlaceholderPt": "tu@email.com", "ctaEmailAriaPt": "Tu correo", "ctaSubmitPt": "Apuntarme", "ctaFormNotePt": "sin spam, solo contenido que ayuda de verdad", "ctaThanksPPt": "¡Listo! Ya estás en la lista; atento a tu bandeja de entrada.", "ctaReferralTitlePt": "🚀 ¿Quieres acceso prioritario? Invita a tus amigos.", "ctaReferralDescPt": "Quien entre con tu enlace y tú suben juntos en la fila.", "ctaCopyBtnPt": "📋 Copiar", "ctaWhatsappBtnPt": "📲 Invitar por WhatsApp"});
   /* v15.5.0: avatar ilustrado — rótulos do editor */
-  Object.assign(I18N_STRINGS.pt, {"avHair": "Cabelo", "avHairColor": "Cor do cabelo", "avSkin": "Tom de pele", "avOutfit": "Roupa", "avFlag": "Bandeira no peito", "avRandom": "🎲 Sortear um visual", "avHair_franja": "Bagunçado", "avHair_curto": "Curto", "avHair_cacheado": "Cacheado", "avHair_longo": "Longo", "avHair_coque": "Coque", "avHair_tranca": "Trança", "avHair_raspado": "Raspado", "avHair_careca": "Careca", "avAcc_none": "Nenhum", "avAcc_fone": "Fone", "avAcc_oculos": "Óculos", "avAcc_oculosSol": "Óculos de sol", "avAcc_bone": "Boné", "avAcc_brinco": "Brincos", "avFlag_none": "Sem bandeira", "avFlag_br": "Brasil", "avFlag_de": "Alemanha", "avFlag_uk": "Reino Unido"});
-  Object.assign(I18N_STRINGS.en, {"avHair": "Hair", "avHairColor": "Hair colour", "avSkin": "Skin tone", "avOutfit": "Outfit", "avFlag": "Flag on your chest", "avRandom": "🎲 Random look", "avHair_franja": "Messy", "avHair_curto": "Short", "avHair_cacheado": "Curly", "avHair_longo": "Long", "avHair_coque": "Bun", "avHair_tranca": "Braid", "avHair_raspado": "Buzz cut", "avHair_careca": "Bald", "avAcc_none": "None", "avAcc_fone": "Headphones", "avAcc_oculos": "Glasses", "avAcc_oculosSol": "Sunglasses", "avAcc_bone": "Cap", "avAcc_brinco": "Earrings", "avFlag_none": "No flag", "avFlag_br": "Brazil", "avFlag_de": "Germany", "avFlag_uk": "United Kingdom"});
-  Object.assign(I18N_STRINGS.es, {"avHair": "Pelo", "avHairColor": "Color del pelo", "avSkin": "Tono de piel", "avOutfit": "Ropa", "avFlag": "Bandera en el pecho", "avRandom": "🎲 Sortear un look", "avHair_franja": "Despeinado", "avHair_curto": "Corto", "avHair_cacheado": "Rizado", "avHair_longo": "Largo", "avHair_coque": "Moño", "avHair_tranca": "Trenza", "avHair_raspado": "Rapado", "avHair_careca": "Calvo", "avAcc_none": "Ninguno", "avAcc_fone": "Auriculares", "avAcc_oculos": "Gafas", "avAcc_oculosSol": "Gafas de sol", "avAcc_bone": "Gorra", "avAcc_brinco": "Pendientes", "avFlag_none": "Sin bandera", "avFlag_br": "Brasil", "avFlag_de": "Alemania", "avFlag_uk": "Reino Unido"});
-  Object.assign(I18N_STRINGS.de, {"avHair": "Haare", "avHairColor": "Haarfarbe", "avSkin": "Hautton", "avOutfit": "Outfit", "avFlag": "Flagge auf der Brust", "avRandom": "🎲 Zufälliger Look", "avHair_franja": "Verwuschelt", "avHair_curto": "Kurz", "avHair_cacheado": "Lockig", "avHair_longo": "Lang", "avHair_coque": "Dutt", "avHair_tranca": "Zopf", "avHair_raspado": "Kurzgeschoren", "avHair_careca": "Glatze", "avAcc_none": "Keins", "avAcc_fone": "Kopfhörer", "avAcc_oculos": "Brille", "avAcc_oculosSol": "Sonnenbrille", "avAcc_bone": "Cap", "avAcc_brinco": "Ohrringe", "avFlag_none": "Keine Flagge", "avFlag_br": "Brasilien", "avFlag_de": "Deutschland", "avFlag_uk": "Vereinigtes Königreich"});
+  Object.assign(I18N_STRINGS.pt, {"avDone": "✓ Pronto, salvar", "avHair": "Cabelo", "avHairColor": "Cor do cabelo", "avSkin": "Tom de pele", "avOutfit": "Roupa", "avFlag": "Bandeira no peito", "avRandom": "🎲 Sortear um visual", "avHair_franja": "Bagunçado", "avHair_curto": "Curto", "avHair_cacheado": "Cacheado", "avHair_longo": "Longo", "avHair_coque": "Coque", "avHair_tranca": "Trança", "avHair_raspado": "Raspado", "avHair_careca": "Careca", "avAcc_none": "Nenhum", "avAcc_fone": "Fone", "avAcc_oculos": "Óculos", "avAcc_oculosSol": "Óculos de sol", "avAcc_bone": "Boné", "avAcc_brinco": "Brincos", "avFlag_none": "Sem bandeira", "avFlag_br": "Brasil", "avFlag_de": "Alemanha", "avFlag_uk": "Reino Unido"});
+  Object.assign(I18N_STRINGS.en, {"avDone": "✓ Done, save", "avHair": "Hair", "avHairColor": "Hair colour", "avSkin": "Skin tone", "avOutfit": "Outfit", "avFlag": "Flag on your chest", "avRandom": "🎲 Random look", "avHair_franja": "Messy", "avHair_curto": "Short", "avHair_cacheado": "Curly", "avHair_longo": "Long", "avHair_coque": "Bun", "avHair_tranca": "Braid", "avHair_raspado": "Buzz cut", "avHair_careca": "Bald", "avAcc_none": "None", "avAcc_fone": "Headphones", "avAcc_oculos": "Glasses", "avAcc_oculosSol": "Sunglasses", "avAcc_bone": "Cap", "avAcc_brinco": "Earrings", "avFlag_none": "No flag", "avFlag_br": "Brazil", "avFlag_de": "Germany", "avFlag_uk": "United Kingdom"});
+  Object.assign(I18N_STRINGS.es, {"avDone": "✓ Listo, guardar", "avHair": "Pelo", "avHairColor": "Color del pelo", "avSkin": "Tono de piel", "avOutfit": "Ropa", "avFlag": "Bandera en el pecho", "avRandom": "🎲 Sortear un look", "avHair_franja": "Despeinado", "avHair_curto": "Corto", "avHair_cacheado": "Rizado", "avHair_longo": "Largo", "avHair_coque": "Moño", "avHair_tranca": "Trenza", "avHair_raspado": "Rapado", "avHair_careca": "Calvo", "avAcc_none": "Ninguno", "avAcc_fone": "Auriculares", "avAcc_oculos": "Gafas", "avAcc_oculosSol": "Gafas de sol", "avAcc_bone": "Gorra", "avAcc_brinco": "Pendientes", "avFlag_none": "Sin bandera", "avFlag_br": "Brasil", "avFlag_de": "Alemania", "avFlag_uk": "Reino Unido"});
+  Object.assign(I18N_STRINGS.de, {"avDone": "✓ Fertig, speichern", "avHair": "Haare", "avHairColor": "Haarfarbe", "avSkin": "Hautton", "avOutfit": "Outfit", "avFlag": "Flagge auf der Brust", "avRandom": "🎲 Zufälliger Look", "avHair_franja": "Verwuschelt", "avHair_curto": "Kurz", "avHair_cacheado": "Lockig", "avHair_longo": "Lang", "avHair_coque": "Dutt", "avHair_tranca": "Zopf", "avHair_raspado": "Kurzgeschoren", "avHair_careca": "Glatze", "avAcc_none": "Keins", "avAcc_fone": "Kopfhörer", "avAcc_oculos": "Brille", "avAcc_oculosSol": "Sonnenbrille", "avAcc_bone": "Cap", "avAcc_brinco": "Ohrringe", "avFlag_none": "Keine Flagge", "avFlag_br": "Brasilien", "avFlag_de": "Deutschland", "avFlag_uk": "Vereinigtes Königreich"});
   /* v15.5.0: rodapé traduzido nas trilhas de alemão e inglês + FAQ de sincronização corrigido (o login na nuvem já existe) */
   Object.assign(I18N_STRINGS.pt, {"footerTaglineDe": "Feito por um brasileiro que vive há mais de 7 anos na Alemanha.", "footerTaglineEn": "Feito pra quem já cansou do inglês de laboratório.", "faqQ5De": "Meu progresso fica salvo se eu trocar de celular?", "faqA5De": "Fica, sim. Cria uma conta grátis (no botão ☁️ Salvar progresso na nuvem) e seu XP, sua sequência e a gramática estudada ficam salvos na nuvem, em qualquer aparelho.", "faqQ5En": "Meu progresso sincroniza entre aparelhos?", "faqA5En": "Sincroniza, sim. Cria uma conta grátis (no botão ☁️ Salvar progresso na nuvem) e seu XP, sua sequência e a gramática estudada ficam salvos na nuvem, em qualquer aparelho."});
   Object.assign(I18N_STRINGS.en, {"footerTaglineDe": "Made by a Brazilian who has lived in Germany for over 7 years.", "footerTaglineEn": "Made for people tired of textbook English.", "faqQ5De": "Is my progress saved if I switch phones?", "faqA5De": "Yes. Create a free account (the ☁️ Save progress to the cloud button) and your XP, streak and grammar progress are saved to the cloud and available on any device.", "faqQ5En": "Does my progress sync across devices?", "faqA5En": "Yes. Create a free account (the ☁️ Save progress to the cloud button) and your XP, streak and grammar progress are saved to the cloud and available on any device."});
@@ -5608,6 +5680,13 @@ window.FalautVoz = (function(){
     if(audioStatus) audioStatus.textContent = '';
   }
 
+  // v16.0.1: libera a voz/áudio no iPhone já no toque (antes de qualquer espera)
+  document.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest && e.target.closest('#listen-btn, .level-audio-btn, #lc-card button');
+    if(b && window.FalautVoz && window.FalautVoz.unlock) window.FalautVoz.unlock();
+    if(b && audioCtx && audioCtx.state === 'suspended'){ try{ audioCtx.resume(); }catch(err){} }
+  }, true);
+
   // ---- Botão "Ouvir este nível" do simulador de nível infinito ----
   listenBtn.dataset.defaultLabel = t('listenLevel');
   listenBtn.addEventListener('click', ()=>{
@@ -5706,6 +5785,10 @@ window.FalautVoz = (function(){
     };
     audioEl.addEventListener('ended', ()=>{ if(activeAudioEl === audioEl) onDone(); });
     audioEl.addEventListener('error', fail);
+    // v16.0.1: se o mp3 não começar em 4 s (arquivo faltando, rede lenta), usa a voz
+    let comecou = false;
+    audioEl.addEventListener('playing', ()=>{ comecou = true; });
+    setTimeout(()=>{ if(!comecou && activeAudioEl === audioEl){ try{ audioEl.pause(); }catch(e){} fail(); } }, 4000);
     // small head start so the noise is already under way when the voice comes in
     setTimeout(()=>{ if(activeAudioEl === audioEl) audioEl.play().catch(fail); }, chaos > 0 ? 300 : 0);
   }
@@ -6685,13 +6768,34 @@ ${extra}
   const avatarDrawerTab = document.getElementById('avatar-drawer-tab');
   const avatarDrawerClose = document.getElementById('avatar-drawer-close');
 
+  // v16.0.1: o editor sempre tem saída — ✕ fixo no topo, botão "Pronto" fixo embaixo,
+  // toque fora (fundo escuro), tecla Esc e o botão "voltar" do celular.
+  const avatarBackdrop = document.getElementById('avatar-drawer-backdrop');
+  const avatarDoneBtn = document.getElementById('avatar-drawer-done');
+  let avatarHistoryPushed = false;
   function openAvatarDrawer(){
+    if(avatarPickerEl.classList.contains('open')) return;
     avatarPickerEl.classList.add('open');
+    if(avatarBackdrop) avatarBackdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
     renderAvatarPicker();
+    avatarPickerEl.scrollTop = 0;
+    try{ history.pushState({ falautAvatar:true }, ''); avatarHistoryPushed = true; }catch(e){}
   }
-  function closeAvatarDrawer(){
+  function closeAvatarDrawer(fromHistory){
+    if(!avatarPickerEl.classList.contains('open')) return;
     avatarPickerEl.classList.remove('open');
+    if(avatarBackdrop) avatarBackdrop.hidden = true;
+    document.body.style.overflow = '';
+    saveProfile(profileData);
+    renderProfile();
+    if(avatarHistoryPushed && fromHistory !== true){ avatarHistoryPushed = false; try{ history.back(); }catch(e){} }
+    avatarHistoryPushed = false;
   }
+  if(avatarBackdrop) avatarBackdrop.addEventListener('click', () => closeAvatarDrawer());
+  if(avatarDoneBtn) avatarDoneBtn.addEventListener('click', () => closeAvatarDrawer());
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && avatarPickerEl.classList.contains('open')) closeAvatarDrawer(); });
+  window.addEventListener('popstate', () => { if(avatarPickerEl.classList.contains('open')) closeAvatarDrawer(true); });
   if(avatarEditBtn){
     avatarEditBtn.addEventListener('click', openAvatarDrawer);
   }
@@ -6702,7 +6806,7 @@ ${extra}
     });
   }
   if(avatarDrawerClose){
-    avatarDrawerClose.addEventListener('click', closeAvatarDrawer);
+    avatarDrawerClose.addEventListener('click', () => closeAvatarDrawer());
   }
 
   const nicknameInput = document.getElementById('profile-nickname');

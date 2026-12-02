@@ -1,5 +1,32 @@
 # CHANGELOG — Falaut
 
+## v16.0.1 — 2026-12-02 · Correções: sair do editor de avatar + áudios sem som
+
+**Onde está:** editor de avatar (aberto pelo ✏️ do card de perfil ou clicando no avatar), botões de áudio dos 4 níveis, botão "Ouvir este nível" do simulador, áudio da Lição do dia, e o `sw.js`.
+
+**Bug 1 — não dava pra sair do editor de avatar depois de editar**
+- Causa: o ✕ ficava preso no topo da gaveta. Quando a pessoa descia pra mexer nas opções, o ✕ sumia junto com a rolagem. No celular a gaveta ocupa a tela toda, então não sobrava nenhum lugar pra tocar fora. No app instalado no iPhone, o ✕ ainda ficava embaixo da barra de status (hora/bateria).
+- Agora o editor tem **4 jeitos de sair**:
+  - um **✕ maior, sempre visível** no topo (fica parado enquanto rola, e respeita a barra de status do iPhone);
+  - um botão dourado **"✓ Pronto, salvar"** sempre visível embaixo;
+  - **tocar fora** do editor (fundo escurecido);
+  - tecla **Esc** no computador e o botão **voltar** do Android.
+- Ao fechar, o avatar é salvo e atualizado no card, na lateral e no botão da conta. A página de trás não rola enquanto o editor está aberto.
+- Texto do botão traduzido: pt "✓ Pronto, salvar", en "✓ Done, save", es "✓ Listo, guardar", de "✓ Fertig, speichern" (chave `avDone`).
+
+**Bug 2 — áudios sem som**
+- **Causa principal (iPhone/Safari):** o service worker interceptava os mp3. O Safari pede o áudio em pedaços (cabeçalho Range) e não aceitava a resposta do SW. O mp3 falhava, e a voz reserva era chamada fora do toque do usuário, então o iPhone bloqueava. Resultado: silêncio. Agora o `sw.js` deixa áudio/vídeo passar direto pela rede.
+- **Desbloqueio no toque:** o primeiro toque em qualquer botão de áudio já libera a voz do navegador no iPhone. Assim a voz reserva também sai com som. Em Safari 16.4+, o áudio da página passa a tocar mesmo com o iPhone no silencioso (`navigator.audioSession`).
+- **Voz online que falha:** se uma voz online (Google/"Natural") der erro, o site tenta de novo na hora com uma voz do próprio aparelho.
+- **Botão travado em "tocando…":** o Chrome às vezes perdia a fala da memória e o botão nunca voltava. A fala agora fica guardada, e há uma trava de segurança de 15 s que libera o botão.
+- **mp3 que não carrega:** se o arquivo não começar a tocar em 4 s, entra a voz do navegador.
+- iPhone: falar logo depois de cancelar a fala anterior às vezes engolia o som; agora há uma pausa curtinha (80 ms) só nesse caso.
+
+**Como funciona:** CSS novo no fim do `<style>` (bloco `v16.0.1 — editor de avatar sempre com saída`); lógica do editor em `openAvatarDrawer`/`closeAvatarDrawer`; áudio no módulo `FalautVoz` (`falarAgora`, `desbloquear`) e em `playRealAudio`.
+
+**Arquivos para subir na raiz do repositório:** `index.html`, `sw.js`, `CHANGELOG.md`.
+Service Worker: cache `falaut-v16.0.1` (o app instalado mostra o aviso "Nova versão disponível"; é só tocar em Atualizar).
+
 ## v16.0.0 — 2026-12-02 · Novo visual: verde-floresta, dourado e creme
 
 **Onde está:** site inteiro (index.html) + sw.js.

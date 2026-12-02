@@ -1,5 +1,5 @@
 /* ============================================================
-   Falaut — Service Worker  (v13.5.0)
+   Falaut — Service Worker  (v16.0.1)
    ============================================================
 
    ÚNICA COISA QUE VOCÊ PRECISA MEXER A CADA DEPLOY:
@@ -28,7 +28,7 @@
    embaixo do usuário no meio de um exercício.
    ============================================================ */
 
-const CACHE_VERSION = 'falaut-v16.0.0';
+const CACHE_VERSION = 'falaut-v16.0.1';
 const OFFLINE_URL   = '/offline.html';
 const NAV_TIMEOUT   = 4000;
 
@@ -127,6 +127,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;   // Stripe, Supabase, fonts...
   if (url.pathname.startsWith('/api/')) return;
+  // v16.0.1: áudio/vídeo passam direto pela rede. O Safari pede o mp3 em pedaços
+  // (cabeçalho Range) e, quando o SW respondia, o áudio não tocava no iPhone.
+  if (req.headers.has('range') || req.destination === 'audio' || req.destination === 'video' ||
+      /\.(mp3|m4a|wav|ogg|aac|mp4|webm)$/i.test(url.pathname)) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(handleNavigate(event));
