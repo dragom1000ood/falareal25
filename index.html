@@ -6,7 +6,7 @@
 <title>Falaut — Alemão, inglês e português de verdade, sem sala de aula</title>
 
 <!-- ============================================================
-     Falaut PWA  v16.0.1
+     Falaut PWA  v16.1.0
      Cole este bloco no <head> do index.html, logo depois do <title>.
      ============================================================ -->
 
@@ -1538,6 +1538,36 @@
   }
   .avatar-drawer-backdrop{ position:fixed; inset:0; z-index:1090; background:rgba(0,0,0,0.45); }
   .avatar-drawer-backdrop[hidden]{ display:none; }
+  /* ============ v16.1.0 — Ao vivo: estudando agora + ranking da semana ============ */
+  .lv-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:980px; margin:0 auto; }
+  @media (max-width:820px){ .lv-grid{ grid-template-columns:1fr; } }
+  .lv-card{ background:var(--ink-soft); border:1px solid var(--line); border-radius:22px; padding:22px; display:flex; flex-direction:column; gap:14px; box-shadow:0 18px 50px rgba(0,0,0,0.25); }
+  .lv-now{ display:flex; align-items:center; gap:10px; font-size:1rem; color:var(--paper); flex-wrap:wrap; }
+  .lv-now b{ font-family:var(--display); font-size:2rem; line-height:1; color:var(--amber); }
+  .lv-dot{ width:10px; height:10px; border-radius:50%; background:#7FC28E; box-shadow:0 0 0 0 rgba(127,194,142,0.6); animation:lvPulse 1.8s ease-out infinite; flex-shrink:0; }
+  @keyframes lvPulse{ 0%{ box-shadow:0 0 0 0 rgba(127,194,142,0.55); } 100%{ box-shadow:0 0 0 12px rgba(127,194,142,0); } }
+  .lv-langs{ display:flex; flex-wrap:wrap; gap:8px; min-height:0; }
+  .lv-langs:empty{ display:none; }
+  .lv-chip{ font-size:.8rem; padding:5px 10px; border-radius:999px; background:rgba(237,230,214,0.06); border:1px solid var(--line); color:rgba(237,230,214,0.85); }
+  .lv-feed-title, .lv-rank-head{ font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:rgba(237,230,214,0.55); font-weight:600; }
+  .lv-rank-head{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; font-size:.85rem; letter-spacing:.04em; text-transform:none; color:var(--paper); }
+  .lv-reset{ font-size:.75rem; color:rgba(237,230,214,0.5); font-weight:400; }
+  .lv-feed, .lv-rank{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .lv-feed li, .lv-rank li{ display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:14px; background:rgba(237,230,214,0.04); font-size:.88rem; animation:lvIn .35s var(--ease-out, ease) both; }
+  @keyframes lvIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+  .lv-feed li.lv-empty, .lv-rank li.lv-empty{ background:none; padding:6px 0; color:rgba(237,230,214,0.5); font-size:.85rem; animation:none; }
+  .lv-face{ width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(201,162,39,0.25); font-size:1rem; flex-shrink:0; }
+  .lv-txt{ flex:1; min-width:0; color:rgba(237,230,214,0.85); }
+  .lv-txt b{ color:var(--paper); font-weight:600; }
+  .lv-time{ font-size:.72rem; color:rgba(237,230,214,0.45); flex-shrink:0; }
+  .lv-pos{ width:26px; text-align:center; font-weight:600; color:rgba(237,230,214,0.6); flex-shrink:0; }
+  .lv-name{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lv-xp{ font-weight:600; color:var(--amber); flex-shrink:0; }
+  .lv-rank li.lv-mine{ background:rgba(201,162,39,0.14); border:1px solid rgba(201,162,39,0.4); }
+  .lv-me{ font-size:.85rem; color:rgba(237,230,214,0.65); }
+  .lv-card .btn-primary, .lv-card .btn-ghost{ margin-top:auto; text-align:center; }
+  .lv-card .btn-ghost{ background:transparent; color:var(--paper); cursor:pointer; font-weight:600; }
+  @media (prefers-reduced-motion: reduce){ .lv-dot{ animation:none; } .lv-feed li, .lv-rank li{ animation:none; } }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1655,6 +1685,31 @@
       </div>
       <div class="lc-bar"><div class="lc-bar-fill" id="lc-bar"></div></div>
       <div class="lc-body" id="lc-body"></div>
+    </div>
+  </div>
+</section>
+
+<section id="ao-vivo">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="kicker" data-i18n="lvKicker">Ao vivo agora</span>
+      <h2 data-i18n="lvTitle">Você não está estudando sozinho.</h2>
+      <p class="lede" data-i18n="lvLede">Veja quem está treinando agora e dispute o ranking da semana. Ele zera toda segunda-feira.</p>
+    </div>
+    <div class="lv-grid" data-reveal>
+      <div class="lv-card">
+        <div class="lv-now"><span class="lv-dot"></span><b id="lv-count">1</b><span id="lv-count-label">estudando agora</span></div>
+        <div class="lv-langs" id="lv-langs"></div>
+        <div class="lv-feed-title" data-i18n="lvFeedTitle">Acabou de acontecer</div>
+        <ul class="lv-feed" id="lv-feed"></ul>
+        <a href="#licao" class="btn-primary btn-full" data-i18n="lvCta">Fazer minha lição agora 🔥</a>
+      </div>
+      <div class="lv-card">
+        <div class="lv-rank-head"><span data-i18n="lvRankTitle">🏆 Ranking da semana</span><span class="lv-reset" id="lv-reset"></span></div>
+        <ol class="lv-rank" id="lv-rank"></ol>
+        <div class="lv-me" id="lv-me"></div>
+        <button type="button" class="btn-ghost btn-full" id="lv-login" data-i18n="lvLogin">Entrar pra aparecer no ranking</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1950,11 +2005,10 @@
 
       <div class="pricing-card">
         <span class="kicker" data-i18n="planPremiumKicker">Premium</span>
-        <div class="pricing-amount"><span class="pricing-currency">€</span>39<span class="pricing-period" data-i18n="planPeriod">/mês</span></div>
+        <div class="pricing-amount"><span class="pricing-currency">€</span>29<span class="pricing-period" data-i18n="planPeriod">/mês</span></div>
         <p class="pricing-sub" data-i18n="planPremiumSub">O app + eu do teu lado. Pra quem quer resultado mais rápido, com acompanhamento.</p>
         <ul class="pricing-features">
           <li data-i18n="planPremiumLi1">Tudo do Básico</li>
-          <li data-i18n="planPremiumLi2">1 conversa ao vivo comigo por mês (30 min)</li>
           <li data-i18n="planPremiumLi3">Tira-dúvidas e correção de áudio no WhatsApp</li>
           <li data-i18n="planPremiumLi4">Plano de estudo montado pra você</li>
         </ul>
@@ -1993,11 +2047,10 @@
 
       <div class="pricing-card">
         <span class="kicker" data-i18n="planPremiumKicker">Premium</span>
-        <div class="pricing-amount"><span class="pricing-currency">€</span>39<span class="pricing-period" data-i18n="planPeriod">/mês</span></div>
+        <div class="pricing-amount"><span class="pricing-currency">€</span>29<span class="pricing-period" data-i18n="planPeriod">/mês</span></div>
         <p class="pricing-sub" data-i18n="planPremiumSub">O app + eu do teu lado. Pra quem quer resultado mais rápido, com acompanhamento.</p>
         <ul class="pricing-features">
           <li data-i18n="planPremiumLi1">Tudo do Básico</li>
-          <li data-i18n="planPremiumLi2">1 conversa ao vivo comigo por mês (30 min)</li>
           <li data-i18n="planPremiumLi3">Tira-dúvidas e correção de áudio no WhatsApp</li>
           <li data-i18n="planPremiumLi4">Plano de estudo montado pra você</li>
         </ul>
@@ -2035,11 +2088,10 @@
 
       <div class="pricing-card">
         <span class="kicker" data-i18n="planPremiumKicker">Premium</span>
-        <div class="pricing-amount"><span class="pricing-currency">€</span>39<span class="pricing-period" data-i18n="planPeriod">/mês</span></div>
+        <div class="pricing-amount"><span class="pricing-currency">€</span>29<span class="pricing-period" data-i18n="planPeriod">/mês</span></div>
         <p class="pricing-sub" data-i18n="planPremiumSub">O app + eu do teu lado. Pra quem quer resultado mais rápido, com acompanhamento.</p>
         <ul class="pricing-features">
           <li data-i18n="planPremiumLi1">Tudo do Básico</li>
-          <li data-i18n="planPremiumLi2">1 conversa ao vivo comigo por mês (30 min)</li>
           <li data-i18n="planPremiumLi3">Tira-dúvidas e correção de áudio no WhatsApp</li>
           <li data-i18n="planPremiumLi4">Plano de estudo montado pra você</li>
         </ul>
@@ -2392,48 +2444,6 @@
 </section>
 
 
-<section id="ao-vivo">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <span class="kicker" data-i18n="liveKicker">Conversa ao vivo</span>
-      <h2 data-i18n="liveTitle">Treina uma conversa ao vivo comigo.</h2>
-      <p class="lede" data-i18n="liveLede">Quer praticar com uma pessoa de verdade? Marca uma conversa comigo — 30 minutos, só você e eu.</p>
-    </div>
-    <div class="ao-vivo-card" data-reveal>
-      <div class="ao-vivo-price-row">
-        <div class="pricing-amount pricing-amount-small"><span class="pricing-currency">€</span>50</div>
-        <div>
-          <div class="ao-vivo-option-title" data-i18n="liveOptionTitle">30 minutos, só com você</div>
-          <div class="ao-vivo-option-sub" data-i18n="liveOptionSub">Preço fixo pra quem não tem o Premium. No Premium, 1 conversa por mês já vem incluída.</div>
-        </div>
-      </div>
-
-      <a href="#ao-vivo-form" data-plan-link="aoVivo" data-plan-fallback="#ao-vivo-form" class="btn-primary btn-full" id="ao-vivo-pay-btn" data-i18n="livePayBtn">Pagar e marcar minha conversa — €50</a>
-
-      <div class="ao-vivo-step2">
-        <p class="ao-vivo-step2-label" data-i18n="liveStep2Label">Depois de pagar, me conta seu horário aqui embaixo — eu confirmo por e-mail:</p>
-        <form id="ao-vivo-form" class="ao-vivo-form">
-          <input type="text" name="nome" placeholder="Seu nome" required data-i18n-placeholder="yourName">
-          <input type="email" name="email" placeholder="Seu e-mail (o mesmo do pagamento, se puder)" required data-i18n-placeholder="yourEmailPayment">
-          <select name="idioma_treino" required>
-            <option value="" disabled selected data-i18n="wantToTrain">Quero treinar...</option>
-            <option value="Alemão" data-i18n="german">Alemão</option>
-            <option value="Inglês" data-i18n="english">Inglês</option>
-            <option value="Português" data-i18n="portuguese">Português</option>
-          </select>
-          <textarea name="horario" placeholder="Dias/horários que funcionam pra você (com fuso, se puder)" required data-i18n-placeholder="scheduleAvailability"></textarea>
-          <input type="hidden" name="tipo" value="Pedido de conversa ao vivo (pago)">
-          <input type="hidden" name="origem" value="Falaut — seção ao vivo">
-          <button type="submit" class="btn-audio btn-full" data-i18n="sendSchedule">Enviar horário</button>
-          <div class="ao-vivo-form-status" id="ao-vivo-form-status"></div>
-        </form>
-      </div>
-
-      <a href="mailto:wagneralbu2@gmail.com?subject=D%C3%BAvida%20sobre%20a%20conversa%20ao%20vivo" class="ao-vivo-contact-link" data-i18n="liveContactLink">Dúvidas antes de pagar? wagneralbu2@gmail.com</a>
-    </div>
-  </div>
-</section>
-
 <section id="faq">
   <div class="wrap">
     <div class="section-head" data-reveal>
@@ -2673,7 +2683,7 @@
 <footer>
   <div class="wrap">
     <div class="footer-top">
-      <div class="logo">fala<span>ut</span> <span class="version-tag">v16.0.1</span></div>
+      <div class="logo">fala<span>ut</span> <span class="version-tag">v16.1.0</span></div>
       <p class="lang-de" data-i18n="footerTaglineDe">Feito por um brasileiro que vive há mais de 7 anos na Alemanha.</p>
       <p class="lang-en" data-i18n="footerTaglineEn">Feito pra quem já cansou do inglês de laboratório.</p>
         <p class="lang-pt" data-i18n="footerTaglinePt">Made by a Brazilian who wants to show you real Portuguese.</p>
@@ -4880,11 +4890,16 @@ window.FalautVoz = (function(){
   Object.assign(I18N_STRINGS.de, {"shareStreak": "📣 Meine Serie teilen", "smTitle": "📣 Teilen-Mission", "smBest": "🏆 Rekord {n}", "smToday": "Teile heute deine Serie: +{xp} xp", "smTodayDone": "✓ Heute geteilt (+{xp} xp). Bis morgen!", "smWeek": "{n}/{goal} Tage diese Woche → ❄️ Gratis-Freeze", "smWeekDone": "❄️ Freeze der Woche gesichert!", "shareModalTitle": "Zeig deine Serie 🔥", "shareMilestoneTitle": "🏅 {n} Tage in Folge! Zeig es der Welt", "shareModalHint": "Poste es in deiner Story und markiere @falautoficial. Wer über deinen Link kommt, bringt deinen Code mit.", "shareFmtStory": "Story 9:16", "shareFmtPost": "Post 1:1", "shareNative": "📤 Teilen", "shareCopyCaption": "📋 Text kopieren", "dynCaptionCopied": "✓ Text kopiert, einfach einfügen!", "dynShareReward": "📣 Danke fürs Teilen! +{xp} xp", "dynShareFreeze": "❄️ {goal} Tage geteilt diese Woche: 1 Gratis-Freeze verdient!", "dynShareFreezeFullXp": "❄️ Freezes voll, dafür +{xp} xp!", "dynShareAlready": "Den Bonus für heute hast du schon. Teile so viel du willst!", "dynNewRecord": "🏆 Neuer Rekord: {n} Tage in Folge!", "cardDays": "TAGE IN FOLGE", "cardRecord": "Rekord", "cardJoin": "Trainier mit mir 👇", "cardCode": "Code {code}", "cardMilestone": "MEILENSTEIN · {n} TAGE", "cardTrackDe": "ECHTES DEUTSCH", "cardTrackEn": "ECHTES ENGLISCH", "cardTrackPt": "ECHTES PORTUGIESISCH", "langNameDe": "Deutsch", "langNameEn": "Englisch", "langNamePt": "Portugiesisch", "shareCaption": "🔥 {n} Tage in Folge echtes {lang} geübt mit @falautoficial! Trainier mit mir: {link}"});
 
 
-  // v13.4.0: planos Básico €19 / Premium €39 (Fundador e Anual continuam pra quem já assina)
+  // v13.4.0: planos Básico €19 / Premium €39 (v16.1.0: Premium €29, sem a conversa de 30 min) (Fundador e Anual continuam pra quem já assina)
   Object.assign(I18N_STRINGS.pt, {"planPeriod": "/mês", "planBasicTag": "Mais popular", "planBasicKicker": "Básico", "planBasicSub": "O app inteiro, sem limite. Pra quem quer treinar sério no seu ritmo.", "planBasicLi1": "Todos os níveis + nível infinito sem fim", "planBasicLi2": "Conversas ilimitadas, todos os sotaques", "planBasicLi3": "Trilha de gramática completa (A1–C2)", "planBasicLi4": "Palavra bônus diária + proteção da sequência", "planBasicCta": "Quero o Básico", "planPremiumKicker": "Premium", "planPremiumSub": "O app + eu do teu lado. Pra quem quer resultado mais rápido, com acompanhamento.", "planPremiumLi1": "Tudo do Básico", "planPremiumLi2": "1 conversa ao vivo comigo por mês (30 min)", "planPremiumLi3": "Tira-dúvidas e correção de áudio no WhatsApp", "planPremiumLi4": "Plano de estudo montado pra você", "planPremiumCta": "Quero o Premium", "planLegacyNote": "Já é Fundador (€15/mês) ou Anual (€149/ano)? Teu preço continua travado enquanto a assinatura estiver ativa. 💛", "streakShielded": "🛡️ Sequência protegida — como assinante, faltar 1 dia não derruba sua sequência.", "dynStreakShieldedToast": "🛡️ Sequência protegida — como assinante, faltar 1 dia não te derruba.", "founderBonusLocked": "🎁 Assinantes ganham uma <strong>segunda palavra por dia</strong> — vocabulário no dobro da velocidade. <a href=\"#preco\">Ver planos</a>", "founderBonusWord": "🎁 Palavra bônus do assinante", "dynLockLevels": "🔒 Níveis 3+ são exclusivos dos planos Básico e Premium.", "dynLockBonus": "🎁 A palavra bônus do dia é exclusiva dos planos Básico e Premium.", "dynLockGrammar": "🔒 A trilha {code} é exclusiva dos planos Básico e Premium.", "grammarLockTag": "🔒 assinantes"});
   Object.assign(I18N_STRINGS.en, {"planPeriod": "/month", "planBasicTag": "Most popular", "planBasicKicker": "Basic", "planBasicSub": "The whole app, no limits. For people who want to practice seriously at their own pace.", "planBasicLi1": "All levels + the never-ending infinite level", "planBasicLi2": "Unlimited conversations, every accent", "planBasicLi3": "Full grammar track (A1–C2)", "planBasicLi4": "Daily bonus word + streak protection", "planBasicCta": "Get Basic", "planPremiumKicker": "Premium", "planPremiumSub": "The app + me by your side. For faster results, with personal guidance.", "planPremiumLi1": "Everything in Basic", "planPremiumLi2": "1 live conversation with me per month (30 min)", "planPremiumLi3": "Questions and audio feedback on WhatsApp", "planPremiumLi4": "A study plan made for you", "planPremiumCta": "Get Premium", "planLegacyNote": "Already a Founder (€15/month) or Annual (€149/year) member? Your price stays locked while your subscription is active. 💛", "streakShielded": "🛡️ Streak protected — as a subscriber, missing 1 day won't break your streak.", "dynStreakShieldedToast": "🛡️ Streak protected — as a subscriber, missing 1 day won't knock you down.", "founderBonusLocked": "🎁 Subscribers get a <strong>second word every day</strong> — vocabulary at twice the speed. <a href=\"#preco\">See plans</a>", "founderBonusWord": "🎁 Subscriber bonus word", "dynLockLevels": "🔒 Levels 3+ are part of the Basic and Premium plans.", "dynLockBonus": "🎁 The daily bonus word is part of the Basic and Premium plans.", "dynLockGrammar": "🔒 The {code} track is part of the Basic and Premium plans.", "grammarLockTag": "🔒 subscribers"});
   Object.assign(I18N_STRINGS.es, {"planPeriod": "/mes", "planBasicTag": "Más popular", "planBasicKicker": "Básico", "planBasicSub": "La app completa, sin límites. Para quien quiere entrenar en serio a su ritmo.", "planBasicLi1": "Todos los niveles + nivel infinito sin fin", "planBasicLi2": "Conversaciones ilimitadas, todos los acentos", "planBasicLi3": "Ruta de gramática completa (A1–C2)", "planBasicLi4": "Palabra extra diaria + protección de la racha", "planBasicCta": "Quiero el Básico", "planPremiumKicker": "Premium", "planPremiumSub": "La app + yo a tu lado. Para resultados más rápidos, con acompañamiento.", "planPremiumLi1": "Todo lo del Básico", "planPremiumLi2": "1 conversación en vivo conmigo al mes (30 min)", "planPremiumLi3": "Dudas y corrección de audios por WhatsApp", "planPremiumLi4": "Plan de estudio hecho para ti", "planPremiumCta": "Quiero el Premium", "planLegacyNote": "¿Ya eres Fundador (€15/mes) o Anual (€149/año)? Tu precio sigue congelado mientras tu suscripción esté activa. 💛", "streakShielded": "🛡️ Racha protegida — como suscriptor, faltar 1 día no rompe tu racha.", "dynStreakShieldedToast": "🛡️ Racha protegida — como suscriptor, faltar 1 día no te la rompe.", "founderBonusLocked": "🎁 Los suscriptores reciben una <strong>segunda palabra por día</strong> — vocabulario al doble de velocidad. <a href=\"#preco\">Ver planes</a>", "founderBonusWord": "🎁 Palabra extra del suscriptor", "dynLockLevels": "🔒 Los niveles 3+ son parte de los planes Básico y Premium.", "dynLockBonus": "🎁 La palabra extra del día es parte de los planes Básico y Premium.", "dynLockGrammar": "🔒 La ruta {code} es parte de los planes Básico y Premium.", "grammarLockTag": "🔒 suscriptores"});
   Object.assign(I18N_STRINGS.de, {"planPeriod": "/Monat", "planBasicTag": "Am beliebtesten", "planBasicKicker": "Basis", "planBasicSub": "Die ganze App, ohne Limit. Für alle, die ernsthaft in ihrem Tempo üben wollen.", "planBasicLi1": "Alle Level + endloses Infinity-Level", "planBasicLi2": "Unbegrenzte Gespräche, alle Akzente", "planBasicLi3": "Komplette Grammatik-Strecke (A1–C2)", "planBasicLi4": "Tägliches Bonuswort + Serienschutz", "planBasicCta": "Basis wählen", "planPremiumKicker": "Premium", "planPremiumSub": "Die App + ich an deiner Seite. Für schnellere Ergebnisse, mit persönlicher Begleitung.", "planPremiumLi1": "Alles aus Basis", "planPremiumLi2": "1 Live-Gespräch mit mir pro Monat (30 Min.)", "planPremiumLi3": "Fragen und Audio-Korrektur per WhatsApp", "planPremiumLi4": "Ein Lernplan nur für dich", "planPremiumCta": "Premium wählen", "planLegacyNote": "Schon Gründer (15 €/Monat) oder Jahresabo (149 €/Jahr)? Dein Preis bleibt fest, solange dein Abo aktiv ist. 💛", "streakShielded": "🛡️ Serie geschützt – als Abonnent bricht 1 verpasster Tag deine Serie nicht.", "dynStreakShieldedToast": "🛡️ Serie geschützt – als Abonnent wirft dich 1 verpasster Tag nicht zurück.", "founderBonusLocked": "🎁 Abonnenten bekommen <strong>ein zweites Wort pro Tag</strong> – doppelt so schnell Wortschatz aufbauen. <a href=\"#preco\">Pläne ansehen</a>", "founderBonusWord": "🎁 Bonuswort für Abonnenten", "dynLockLevels": "🔒 Level 3+ gehören zu den Plänen Basis und Premium.", "dynLockBonus": "🎁 Das tägliche Bonuswort gehört zu den Plänen Basis und Premium.", "dynLockGrammar": "🔒 Die Strecke {code} gehört zu den Plänen Basis und Premium.", "grammarLockTag": "🔒 Abonnenten"});
+  // v16.1.0: ao vivo — estudando agora + ranking da semana
+  Object.assign(I18N_STRINGS.pt, {"lvKicker": "Ao vivo agora", "lvTitle": "Você não está estudando sozinho.", "lvLede": "Veja quem está treinando agora e dispute o ranking da semana. Ele zera toda segunda-feira.", "lvNowMany": "estudando agora", "lvNowOnlyYou": "só você por aqui agora. Chama alguém do grupo 😉", "lvLangDe": "alemão", "lvLangEn": "inglês", "lvLangPt": "português", "lvFeedTitle": "Acabou de acontecer", "lvFeedEmpty": "Quando alguém terminar a lição do dia, aparece aqui na hora.", "lvDidLesson": "terminou a lição de {lang} {flag}", "lvYou": "Você", "lvSomeone": "Alguém", "lvAnon": "Aluno anônimo", "lvAgoNow": "agora", "lvAgoMin": "há {n} min", "lvCta": "Fazer minha lição agora 🔥", "lvRankTitle": "🏆 Ranking da semana", "lvResetIn": "zera em {n} dia(s)", "lvRankEmpty": "Ninguém pontuou ainda esta semana. O primeiro lugar está livre!", "lvRankSoon": "O ranking abre em breve.", "lvMeXp": "Seus pontos esta semana: {n} xp", "lvSetNick": "coloque um apelido no seu avatar", "lvGuestXp": "Você fez {n} xp esta semana. Entre na conta pra aparecer no ranking.", "lvLogin": "Entrar pra aparecer no ranking"});
+  Object.assign(I18N_STRINGS.en, {"lvKicker": "Live now", "lvTitle": "You're not studying alone.", "lvLede": "See who's practicing right now and compete in this week's ranking. It resets every Monday.", "lvNowMany": "studying right now", "lvNowOnlyYou": "just you here right now. Bring someone from the group 😉", "lvLangDe": "German", "lvLangEn": "English", "lvLangPt": "Portuguese", "lvFeedTitle": "Just happened", "lvFeedEmpty": "When someone finishes today's lesson, it shows up here instantly.", "lvDidLesson": "finished the {lang} lesson {flag}", "lvYou": "You", "lvSomeone": "Someone", "lvAnon": "Anonymous learner", "lvAgoNow": "now", "lvAgoMin": "{n} min ago", "lvCta": "Do my lesson now 🔥", "lvRankTitle": "🏆 This week's ranking", "lvResetIn": "resets in {n} day(s)", "lvRankEmpty": "Nobody has scored yet this week. First place is up for grabs!", "lvRankSoon": "The ranking opens soon.", "lvMeXp": "Your points this week: {n} xp", "lvSetNick": "add a nickname to your avatar", "lvGuestXp": "You earned {n} xp this week. Log in to show up in the ranking.", "lvLogin": "Log in to join the ranking"});
+  Object.assign(I18N_STRINGS.es, {"lvKicker": "En vivo ahora", "lvTitle": "No estás estudiando solo.", "lvLede": "Mira quién está entrenando ahora y compite en el ranking de la semana. Se reinicia cada lunes.", "lvNowMany": "estudiando ahora", "lvNowOnlyYou": "solo tú por aquí ahora. Invita a alguien del grupo 😉", "lvLangDe": "alemán", "lvLangEn": "inglés", "lvLangPt": "portugués", "lvFeedTitle": "Acaba de pasar", "lvFeedEmpty": "Cuando alguien termine la lección del día, aparece aquí al instante.", "lvDidLesson": "terminó la lección de {lang} {flag}", "lvYou": "Tú", "lvSomeone": "Alguien", "lvAnon": "Estudiante anónimo", "lvAgoNow": "ahora", "lvAgoMin": "hace {n} min", "lvCta": "Hacer mi lección ahora 🔥", "lvRankTitle": "🏆 Ranking de la semana", "lvResetIn": "se reinicia en {n} día(s)", "lvRankEmpty": "Nadie ha sumado puntos esta semana. ¡El primer lugar está libre!", "lvRankSoon": "El ranking abre pronto.", "lvMeXp": "Tus puntos esta semana: {n} xp", "lvSetNick": "ponle un apodo a tu avatar", "lvGuestXp": "Hiciste {n} xp esta semana. Entra en tu cuenta para aparecer en el ranking.", "lvLogin": "Entrar para aparecer en el ranking"});
+  Object.assign(I18N_STRINGS.de, {"lvKicker": "Jetzt live", "lvTitle": "Du lernst nicht allein.", "lvLede": "Sieh, wer gerade übt, und kämpf um den Platz im Wochenranking. Es startet jeden Montag neu.", "lvNowMany": "lernen gerade", "lvNowOnlyYou": "gerade nur du hier. Hol jemanden aus der Gruppe dazu 😉", "lvLangDe": "Deutsch", "lvLangEn": "Englisch", "lvLangPt": "Portugiesisch", "lvFeedTitle": "Gerade passiert", "lvFeedEmpty": "Sobald jemand die Tageslektion schafft, erscheint es hier sofort.", "lvDidLesson": "hat die {lang}-Lektion geschafft {flag}", "lvYou": "Du", "lvSomeone": "Jemand", "lvAnon": "Anonym", "lvAgoNow": "jetzt", "lvAgoMin": "vor {n} Min.", "lvCta": "Jetzt meine Lektion machen 🔥", "lvRankTitle": "🏆 Wochenranking", "lvResetIn": "Neustart in {n} Tag(en)", "lvRankEmpty": "Diese Woche hat noch niemand Punkte. Platz 1 ist frei!", "lvRankSoon": "Das Ranking startet bald.", "lvMeXp": "Deine Punkte diese Woche: {n} XP", "lvSetNick": "gib deinem Avatar einen Spitznamen", "lvGuestXp": "Du hast diese Woche {n} XP gesammelt. Melde dich an, um im Ranking zu erscheinen.", "lvLogin": "Anmelden und im Ranking erscheinen"});
   // v13.5.0: portão de entrada (grupo do WhatsApp)
   Object.assign(I18N_STRINGS.pt, {"gateLabel": "Portão 1 · Embarque", "gateTitle": "Comece pelo grupo do Falaut", "gateSub": "É por aqui que todo mundo entra: novidades em primeira mão, dicas e gente treinando junto. Grátis.", "gateBtn": "💬 Entrar no grupo do WhatsApp", "navGroup": "💬 Grupo"});
   Object.assign(I18N_STRINGS.en, {"gateLabel": "Gate 1 · Boarding", "gateTitle": "Start with the Falaut group", "gateSub": "This is where everyone comes in: news first, tips and people practicing together. Free.", "gateBtn": "💬 Join the WhatsApp group", "navGroup": "💬 Group"});
@@ -8655,12 +8670,14 @@ ${extra}
   renderShareMission();
 
   // ---- v13.4.1: LINKS DE PAGAMENTO — todos num lugar só ----
-  // Payment Links do Stripe (Básico e Premium = assinatura mensal; aoVivo = pagamento único).
+  // Payment Links do Stripe (Básico e Premium = assinatura mensal).
   // Enquanto um link estiver vazio, o botão dele leva pro destino de reserva, nunca pra um checkout quebrado.
   const PLAN_LINKS = {
     basico:  'https://buy.stripe.com/bJe14meOF0PXfIcdDx6oo02',   // €19/mês
-    premium: 'https://buy.stripe.com/6oU14mdKBeGN2Vq2YT6oo03',   // €39/mês
-    aoVivo:  'https://buy.stripe.com/5kQ00i4a1aqxcw07f96oo04'    // €50, conversa ao vivo de 30 min
+    // v16.1.0: Premium agora é €29/mês. O link antigo (6oU14mdKBeGN2Vq2YT6oo03) cobra €39 —
+    // cole aqui o NOVO Payment Link de €29. Enquanto estiver vazio, o botão leva pro #comecar.
+    premium: ''   // €29/mês
+    // aoVivo (€50, conversa de 30 min) saiu na v16.1.0
   };
   document.querySelectorAll('[data-plan-link]').forEach(a=>{
     const url = PLAN_LINKS[a.dataset.planLink];
@@ -8990,41 +9007,6 @@ ${extra}
         }
       }).catch(()=>{
         feedbackStatus.textContent = t('dynFeedbackError');
-      }).finally(()=>{
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
-      });
-    });
-  }
-
-  // ---- CONVERSA AO VIVO — agora é paga (Stripe); depois de pagar, a pessoa conta
-  // o horário aqui e manda pro mesmo Formspree das outras seções ----
-  const aoVivoForm = document.getElementById('ao-vivo-form');
-  const aoVivoStatus = document.getElementById('ao-vivo-form-status');
-  if(aoVivoForm){
-    aoVivoForm.addEventListener('submit', function(e){
-      e.preventDefault();
-      const submitBtn = aoVivoForm.querySelector('button[type=submit]');
-      const originalText = submitBtn.textContent;
-      submitBtn.disabled = true;
-      submitBtn.textContent = t('dynSending');
-      aoVivoStatus.textContent = '';
-
-      const formData = new FormData(aoVivoForm);
-
-      fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: formData
-      }).then(res=>{
-        if(res.ok){
-          aoVivoStatus.textContent = t('dynAoVivoSent');
-          aoVivoForm.reset();
-        } else {
-          aoVivoStatus.textContent = t('dynAoVivoError');
-        }
-      }).catch(()=>{
-        aoVivoStatus.textContent = t('dynAoVivoError');
       }).finally(()=>{
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
@@ -9714,6 +9696,7 @@ ${extra}
     saveP(st.l, p);
     if(first && typeof markStreakToday === 'function') markStreakToday(null);   // 🔥 +1 (e +10 XP)
     if(!first && typeof addXP === 'function') addXP(10);                         // lição extra: só XP
+    if(typeof window.falautLiveEvent === 'function') try{ window.falautLiveEvent('licao', st.l); }catch(e){}   // v16.1.0: aparece no "ao vivo"
     const rs = (typeof window.falautRepairStep === 'function') ? window.falautRepairStep() : null;   // v15.4.0: missão de resgate
     if(rs !== 'done' && typeof confettiBurst === 'function') try{ confettiBurst(); }catch(e){}
     st.idx = p.n - 1;
@@ -9767,6 +9750,242 @@ ${extra}
   window.lcRefresh = () => { if(st.mode === 'home' || st.mode === 'done'){ lastSig = ''; maybeRefresh(); } };
   lastSig = trk() + '|' + (typeof currentSiteLang !== 'undefined' ? currentSiteLang : '');
   home();
+})();
+</script>
+<script>
+/* ============================================================
+   v16.1.0 — AO VIVO (#ao-vivo)
+   1) "Estudando agora": Supabase Realtime Presence (sem tabela).
+   2) Feed "acabou de acontecer": Realtime Broadcast (sem tabela).
+   3) Ranking da semana: tabela public.ranking_semanal (ver
+      supabase_ranking.sql). Zera toda segunda-feira.
+   XP da semana = XP total agora − XP total no começo da semana
+   (guardado em falaut_week_v1, que também sincroniza na nuvem).
+   ============================================================ */
+(function(){
+  const $ = id => document.getElementById(id);
+  const sec = $('ao-vivo');
+  if(!sec) return;
+  const sb = (typeof supabaseClient !== 'undefined') ? supabaseClient : null;
+  const FLAGS = { de:'🇩🇪', en:'🇬🇧', pt:'🇧🇷' };
+  const LANG_KEY = { de:'lvLangDe', en:'lvLangEn', pt:'lvLangPt' };
+  const WEEK_KEY = 'falaut_week_v1';
+  const tr = (k, v) => (typeof t === 'function' ? t(k, v) : k);
+  try{ if(typeof LOCAL_SYNC_KEYS !== 'undefined' && !LOCAL_SYNC_KEYS.includes(WEEK_KEY)) LOCAL_SYNC_KEYS.push(WEEK_KEY); }catch(e){}
+
+  // ---------- semana (ISO, começa na segunda) ----------
+  function weekId(d){
+    d = d ? new Date(d) : new Date();
+    const x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const day = x.getUTCDay() || 7;
+    x.setUTCDate(x.getUTCDate() + 4 - day);
+    const y0 = new Date(Date.UTC(x.getUTCFullYear(), 0, 1));
+    const wk = Math.ceil(((x - y0) / 86400000 + 1) / 7);
+    return x.getUTCFullYear() + '-W' + String(wk).padStart(2, '0');
+  }
+  function daysToReset(){
+    const d = new Date(); const day = d.getDay() || 7;   // 1 = segunda … 7 = domingo
+    return 8 - day;
+  }
+  function totalXP(){ try{ return (typeof totalXPAllLangs === 'function') ? totalXPAllLangs() : 0; }catch(e){ return 0; } }
+  function weekXP(){
+    const wk = weekId(), total = totalXP();
+    let w = null; try{ w = JSON.parse(localStorage.getItem(WEEK_KEY) || 'null'); }catch(e){}
+    if(!w || w.week !== wk || typeof w.base !== 'number' || w.base > total){
+      w = { week: wk, base: total };
+      try{ localStorage.setItem(WEEK_KEY, JSON.stringify(w)); }catch(e){}
+    }
+    return Math.max(0, total - w.base);
+  }
+  function me(){
+    const p = (typeof profileData !== 'undefined' && profileData) ? profileData : {};
+    const nick = String(p.nickname || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    return { name: nick, face: p.face || '🙂', bg: p.bg || '#C9A227' };
+  }
+  function lang(){ return (typeof currentLang !== 'undefined' && FLAGS[currentLang]) ? currentLang : 'de'; }
+  function user(){ return (typeof currentUser !== 'undefined') ? currentUser : null; }
+
+  // ---------- ESTUDANDO AGORA (presence) ----------
+  let channel = null, presenceN = 1, presenceLangs = {}, trackedLang = null;
+  const feed = [];   // {name, face, lang, at}
+  let myKey = '';
+  try{ myKey = sessionStorage.getItem('falaut_live_key') || ''; if(!myKey){ myKey = Math.random().toString(36).slice(2, 10); sessionStorage.setItem('falaut_live_key', myKey); } }catch(e){ myKey = Math.random().toString(36).slice(2, 10); }
+
+  function renderNow(){
+    const n = Math.max(1, presenceN);
+    $('lv-count').textContent = n;
+    $('lv-count-label').textContent = n === 1 ? tr('lvNowOnlyYou') : tr('lvNowMany');
+    const box = $('lv-langs'); box.textContent = '';
+    ['de','en','pt'].forEach(l => {
+      const c = presenceLangs[l] || 0; if(!c) return;
+      const s = document.createElement('span'); s.className = 'lv-chip';
+      s.textContent = FLAGS[l] + ' ' + c + ' ' + tr(LANG_KEY[l]);
+      box.appendChild(s);
+    });
+  }
+  function ago(ts){
+    const m = Math.floor((Date.now() - ts) / 60000);
+    return m < 1 ? tr('lvAgoNow') : tr('lvAgoMin', { n: m });
+  }
+  function renderFeed(){
+    const ul = $('lv-feed'); ul.textContent = '';
+    if(!feed.length){
+      const li = document.createElement('li'); li.className = 'lv-empty'; li.textContent = tr('lvFeedEmpty'); ul.appendChild(li); return;
+    }
+    feed.slice(0, 6).forEach(ev => {
+      const li = document.createElement('li');
+      const f = document.createElement('span'); f.className = 'lv-face'; f.textContent = ev.face || '🙂';
+      const txt = document.createElement('span'); txt.className = 'lv-txt';
+      const b = document.createElement('b'); b.textContent = ev.mine ? tr('lvYou') : (ev.name || tr('lvSomeone'));
+      txt.appendChild(b);
+      txt.appendChild(document.createTextNode(' ' + tr('lvDidLesson', { lang: tr(LANG_KEY[ev.lang] || 'lvLangDe'), flag: FLAGS[ev.lang] || '' })));
+      const tm = document.createElement('span'); tm.className = 'lv-time'; tm.textContent = ago(ev.at);
+      li.appendChild(f); li.appendChild(txt); li.appendChild(tm);
+      ul.appendChild(li);
+    });
+  }
+  function pushFeed(ev){
+    feed.unshift(ev); if(feed.length > 12) feed.pop();
+    renderFeed();
+  }
+
+  function connect(){
+    if(!sb || channel) return;
+    try{
+      channel = sb.channel('falaut-ao-vivo', { config: { presence: { key: myKey }, broadcast: { self: false } } });
+      channel.on('presence', { event: 'sync' }, () => {
+        const st = channel.presentState();
+        const keys = Object.keys(st);
+        presenceN = keys.length;
+        presenceLangs = {};
+        keys.forEach(k => { const m = st[k] && st[k][0]; const l = m && m.l; if(FLAGS[l]) presenceLangs[l] = (presenceLangs[l] || 0) + 1; });
+        renderNow();
+      });
+      channel.on('broadcast', { event: 'licao' }, ({ payload }) => {
+        if(!payload || !FLAGS[payload.lang]) return;
+        pushFeed({ name: String(payload.name || '').slice(0, 20), face: String(payload.face || '🙂').slice(0, 4), lang: payload.lang, at: Date.now() });
+      });
+      channel.subscribe(status => {
+        if(status === 'SUBSCRIBED'){ trackedLang = lang(); channel.track({ l: trackedLang }); }
+      });
+    }catch(e){ channel = null; }
+  }
+  // troca de idioma de estudo → atualiza a bandeirinha
+  setInterval(() => { if(channel && trackedLang !== lang()){ trackedLang = lang(); try{ channel.track({ l: trackedLang }); }catch(e){} } }, 5000);
+  setInterval(renderFeed, 60000);
+
+  // chamado pela lição do dia quando alguém termina
+  window.falautLiveEvent = function(type, l){
+    if(type !== 'licao') return;
+    const m = me(); l = FLAGS[l] ? l : lang();
+    pushFeed({ name: m.name, face: m.face, lang: l, at: Date.now(), mine: true });
+    if(channel) try{ channel.send({ type: 'broadcast', event: 'licao', payload: { name: m.name, face: m.face, lang: l } }); }catch(e){}
+    scheduleUpsert(1500);
+  };
+
+  // ---------- RANKING DA SEMANA ----------
+  let rankOK = true, rankSub = null, upTimer = null, lastSentXP = -1, rankRows = [];
+
+  function renderRank(){
+    const ol = $('lv-rank'); ol.textContent = '';
+    $('lv-reset').textContent = tr('lvResetIn', { n: daysToReset() });
+    const u = user();
+    if(!rankOK){
+      const li = document.createElement('li'); li.className = 'lv-empty'; li.textContent = tr('lvRankSoon'); ol.appendChild(li);
+    } else if(!rankRows.length){
+      const li = document.createElement('li'); li.className = 'lv-empty'; li.textContent = tr('lvRankEmpty'); ol.appendChild(li);
+    } else {
+      const medals = ['🥇','🥈','🥉'];
+      rankRows.forEach((r, i) => {
+        const li = document.createElement('li');
+        if(u && r.user_id === u.id) li.className = 'lv-mine';
+        const pos = document.createElement('span'); pos.className = 'lv-pos'; pos.textContent = medals[i] || String(i + 1);
+        const f = document.createElement('span'); f.className = 'lv-face'; f.textContent = r.avatar || '🙂';
+        if(/^#[0-9a-f]{6}$/i.test(r.cor || '')) f.style.background = r.cor;
+        const nm = document.createElement('span'); nm.className = 'lv-name'; nm.textContent = (u && r.user_id === u.id) ? tr('lvYou') : (r.apelido || tr('lvAnon'));
+        const xp = document.createElement('span'); xp.className = 'lv-xp'; xp.textContent = (r.xp || 0) + ' xp';
+        li.appendChild(pos); li.appendChild(f); li.appendChild(nm); li.appendChild(xp);
+        ol.appendChild(li);
+      });
+    }
+    const meBox = $('lv-me'), btn = $('lv-login');
+    const wx = weekXP();
+    if(u){
+      btn.style.display = 'none';
+      meBox.textContent = me().name ? tr('lvMeXp', { n: wx }) : tr('lvMeXp', { n: wx }) + ' · ' + tr('lvSetNick');
+    } else {
+      btn.style.display = '';
+      meBox.textContent = tr('lvGuestXp', { n: wx });
+    }
+  }
+
+  async function loadRank(){
+    if(!sb){ rankOK = false; renderRank(); return; }
+    try{
+      const { data, error } = await sb.from('ranking_semanal')
+        .select('user_id,apelido,avatar,cor,xp').eq('semana', weekId())
+        .gt('xp', 0).order('xp', { ascending: false }).limit(10);
+      if(error){ rankOK = false; } else { rankOK = true; rankRows = data || []; }
+    }catch(e){ rankOK = false; }
+    renderRank();
+    if(rankOK && !rankSub){
+      try{
+        let deb = null;
+        rankSub = sb.channel('falaut-ranking')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'ranking_semanal' }, () => { clearTimeout(deb); deb = setTimeout(loadRank, 800); })
+          .subscribe();
+      }catch(e){}
+    }
+  }
+
+  async function upsertMine(){
+    const u = user(); if(!sb || !u || !rankOK) return;
+    const xp = Math.min(50000, weekXP());
+    const m = me();
+    if(xp === lastSentXP && !upsertMine.force) return;
+    upsertMine.force = false;
+    try{
+      const { error } = await sb.from('ranking_semanal').upsert({
+        user_id: u.id, semana: weekId(), apelido: m.name || null, avatar: m.face, cor: m.bg, xp, updated_at: new Date().toISOString()
+      }, { onConflict: 'user_id,semana' });
+      if(!error) lastSentXP = xp;
+    }catch(e){}
+  }
+  function scheduleUpsert(ms){ clearTimeout(upTimer); upTimer = setTimeout(upsertMine, ms || 3000); }
+
+  // XP mudou → manda pro ranking (o addXP original continua igual)
+  if(typeof addXP === 'function'){
+    const orig = addXP;
+    addXP = function(){ const r = orig.apply(this, arguments); scheduleUpsert(); try{ renderRank(); }catch(e){} return r; };
+  }
+
+  $('lv-login').addEventListener('click', () => {
+    const o = $('auth-overlay'); if(o) o.classList.add('open');
+  });
+
+  // espera o login/sincronização terminar antes de mandar o primeiro XP
+  let wasUser = null;
+  setInterval(() => {
+    const u = user(); const id = u ? u.id : null;
+    if(id !== wasUser){ wasUser = id; upsertMine.force = true; scheduleUpsert(id ? 6000 : 0); renderRank(); }
+  }, 2000);
+  setInterval(() => { scheduleUpsert(100); }, 120000);   // apelido/avatar novos aparecem em até 2 min
+
+  // re-renderiza quando o idioma da interface muda
+  if(typeof applyInterfaceLanguage === 'function'){
+    const origApply = applyInterfaceLanguage;
+    applyInterfaceLanguage = function(){ const r = origApply.apply(this, arguments); try{ renderNow(); renderFeed(); renderRank(); }catch(e){} return r; };
+  }
+
+  renderNow(); renderFeed(); renderRank();
+  // só conecta quando a seção aparece (ou depois de 4 s), pra não pesar a abertura do site
+  let started = false;
+  function start(){ if(started) return; started = true; connect(); loadRank(); }
+  try{
+    const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ start(); io.disconnect(); } }, { rootMargin: '400px' });
+    io.observe(sec);
+  }catch(e){}
+  setTimeout(start, 4000);
 })();
 </script>
 <script src="/pwa.js" defer></script>
