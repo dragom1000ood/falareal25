@@ -6,7 +6,7 @@
 <title>Falaut — Alemão, inglês e português de verdade, sem sala de aula</title>
 
 <!-- ============================================================
-     Falaut PWA  v16.1.0
+     Falaut PWA  v16.2.0
      Cole este bloco no <head> do index.html, logo depois do <title>.
      ============================================================ -->
 
@@ -1228,7 +1228,7 @@
   footer{padding:40px 0; border-top:1px solid var(--line);}
   .footer-top{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
   footer p{font-family:var(--mono); font-size:0.78rem; color:rgba(237,230,214,0.4);}
-  .footer-links{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:0.78rem;}
+  .footer-links{display:flex; flex-wrap:wrap; row-gap:6px; align-items:center; gap:10px; font-family:var(--mono); font-size:0.78rem;}
   .footer-links a{color:rgba(237,230,214,0.4); text-decoration:none;}
   .footer-links a:hover{color:var(--amber);}
   .footer-sep{color:rgba(237,230,214,0.25);}
@@ -1589,6 +1589,7 @@
         <option value="de">🇩🇪 Deutsch</option>
       </select>
       <a href="https://chat.whatsapp.com/IcLGGrxhBo8Lfyy9O9datY" class="nav-group" target="_blank" rel="noopener" data-i18n="navGroup">💬 Grupo</a>
+      <button type="button" class="nav-settings" id="nav-settings" aria-label="Configurações" title="Configurações" data-i18n-aria="stOpenSettings" data-i18n-title="stOpenSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <a href="#licao" class="nav-cta" data-i18n="navCta">Quero testar</a>
     </div>
   </div>
@@ -2683,22 +2684,46 @@
 <footer>
   <div class="wrap">
     <div class="footer-top">
-      <div class="logo">fala<span>ut</span> <span class="version-tag">v16.1.0</span></div>
+      <div class="logo">fala<span>ut</span> <span class="version-tag">v16.2.0</span></div>
       <p class="lang-de" data-i18n="footerTaglineDe">Feito por um brasileiro que vive há mais de 7 anos na Alemanha.</p>
       <p class="lang-en" data-i18n="footerTaglineEn">Feito pra quem já cansou do inglês de laboratório.</p>
         <p class="lang-pt" data-i18n="footerTaglinePt">Made by a Brazilian who wants to show you real Portuguese.</p>
       <div class="footer-links lang-de">
         <a href="/reembolso.html" data-i18n="refundPolicy">Política de reembolso</a>
         <span class="footer-sep">·</span>
+        <a href="/termos.html" data-i18n="stTerms">Termos de uso</a>
+        <span class="footer-sep">·</span>
+        <a href="/privacidade.html" data-i18n="stPrivacy">Privacidade</a>
+        <span class="footer-sep">·</span>
+        <a href="/impressum.html">Impressum</a>
+        <span class="footer-sep">·</span>
+        <button type="button" class="footer-link-btn" onclick="window.falautOpenSettings && window.falautOpenSettings()" data-i18n="stTitle">Configurações</button>
+        <span class="footer-sep">·</span>
         <button type="button" class="footer-link-btn footer-report-link" data-i18n="reportProblem">Reportar um problema</button>
       </div>
       <div class="footer-links lang-en">
         <a href="/reembolso.html" data-i18n="refundPolicy">Refund policy</a>
         <span class="footer-sep">·</span>
+        <a href="/termos.html" data-i18n="stTerms">Termos de uso</a>
+        <span class="footer-sep">·</span>
+        <a href="/privacidade.html" data-i18n="stPrivacy">Privacidade</a>
+        <span class="footer-sep">·</span>
+        <a href="/impressum.html">Impressum</a>
+        <span class="footer-sep">·</span>
+        <button type="button" class="footer-link-btn" onclick="window.falautOpenSettings && window.falautOpenSettings()" data-i18n="stTitle">Configurações</button>
+        <span class="footer-sep">·</span>
         <button type="button" class="footer-link-btn footer-report-link" data-i18n="reportProblem">Report a problem</button>
       </div>
         <div class="footer-links lang-pt">
         <a href="/reembolso.html" data-i18n="refundPolicy">Refund policy</a>
+        <span class="footer-sep">·</span>
+        <a href="/termos.html" data-i18n="stTerms">Termos de uso</a>
+        <span class="footer-sep">·</span>
+        <a href="/privacidade.html" data-i18n="stPrivacy">Privacidade</a>
+        <span class="footer-sep">·</span>
+        <a href="/impressum.html">Impressum</a>
+        <span class="footer-sep">·</span>
+        <button type="button" class="footer-link-btn" onclick="window.falautOpenSettings && window.falautOpenSettings()" data-i18n="stTitle">Configurações</button>
         <span class="footer-sep">·</span>
         <button type="button" class="footer-link-btn footer-report-link" data-i18n="reportProblem">Report a problem</button>
       </div>
@@ -2759,6 +2784,7 @@
       <h4 data-i18n="alreadyLoggedIn">Você já está logado</h4>
       <div class="auth-email" id="auth-current-email"></div>
       <p class="auth-sub" data-i18n="progressSavedCloud">Seu progresso está sendo salvo automaticamente na nuvem.</p>
+      <button type="button" class="btn-primary auth-submit-btn auth-settings-btn" id="auth-settings-btn" data-i18n="stOpenSettings">⚙️ Configurações</button>
       <button class="btn-audio auth-submit-btn" id="auth-logout-btn" data-i18n="logout">Sair da conta</button>
     </div>
   </div>
@@ -9879,7 +9905,8 @@ ${extra}
     if(type !== 'licao') return;
     const m = me(); l = FLAGS[l] ? l : lang();
     pushFeed({ name: m.name, face: m.face, lang: l, at: Date.now(), mine: true });
-    if(channel) try{ channel.send({ type: 'broadcast', event: 'licao', payload: { name: m.name, face: m.face, lang: l } }); }catch(e){}
+    const anon = window.falautPrivacy && !window.falautPrivacy().feed;   // v16.2.0: privacidade
+    if(channel) try{ channel.send({ type: 'broadcast', event: 'licao', payload: { name: anon ? '' : m.name, face: anon ? '🙂' : m.face, lang: l } }); }catch(e){}
     scheduleUpsert(1500);
   };
 
@@ -9940,6 +9967,14 @@ ${extra}
 
   async function upsertMine(){
     const u = user(); if(!sb || !u || !rankOK) return;
+    // v16.2.0: "Aparecer no ranking da semana" desligado → tira a própria linha e não manda XP
+    if(window.falautPrivacy && !window.falautPrivacy().rank){
+      if(lastSentXP !== -2){
+        try{ const { error } = await sb.from('ranking_semanal').delete().eq('user_id', u.id).eq('semana', weekId()); if(!error) lastSentXP = -2; }catch(e){}
+        rankRows = rankRows.filter(r => r.user_id !== u.id); try{ renderRank(); }catch(e){}
+      }
+      return;
+    }
     const xp = Math.min(50000, weekXP());
     const m = me();
     if(xp === lastSentXP && !upsertMine.force) return;
@@ -9952,6 +9987,7 @@ ${extra}
     }catch(e){}
   }
   function scheduleUpsert(ms){ clearTimeout(upTimer); upTimer = setTimeout(upsertMine, ms || 3000); }
+  window.falautRankRefresh = function(){ upsertMine.force = true; lastSentXP = -1; scheduleUpsert(100); };   // v16.2.0
 
   // XP mudou → manda pro ranking (o addXP original continua igual)
   if(typeof addXP === 'function'){
@@ -9988,6 +10024,514 @@ ${extra}
   setTimeout(start, 4000);
 })();
 </script>
+
+<!-- ============================================================
+     v16.2.0 — CONFIGURAÇÕES (estilo Duolingo)
+     Abre pela engrenagem ⚙️ no topo e pelo "Sua conta" quando logado.
+     ============================================================ -->
+<style>
+  .nav-settings{
+    width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:transparent;
+    color:var(--paper); display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+    transition:background .2s var(--ease-out), transform .2s var(--ease-out); flex:0 0 auto;
+  }
+  .nav-settings:hover{ background:rgba(237,230,214,0.08); }
+  .nav-settings:active{ transform:scale(0.94); }
+  .nav-settings svg{ width:18px; height:18px; }
+  @media (max-width:480px){ .nav-settings{ width:32px; height:32px; } .fl-install-btn .fl-short{ display:none !important; } .fl-install-btn{ padding:7px 8px !important; } }
+
+  .st-overlay{ position:fixed; inset:0; z-index:1100; background:rgba(5,18,11,0.6); opacity:0; pointer-events:none; transition:opacity .25s var(--ease-out); }
+  .st-overlay.open{ opacity:1; pointer-events:auto; }
+  .st-sheet{
+    position:fixed; top:0; right:0; bottom:0; z-index:1101; width:100%; max-width:520px;
+    background:#0B2316; border-left:1px solid var(--line); color:var(--paper);
+    display:flex; flex-direction:column; transform:translateX(100%); visibility:hidden;
+    transition:transform .32s var(--ease-out), visibility 0s linear .32s;
+  }
+  .st-sheet.open{ transform:none; visibility:visible; transition:transform .32s var(--ease-out); }
+  .st-head{
+    display:grid; grid-template-columns:44px 1fr 44px; align-items:center;
+    padding:calc(10px + env(safe-area-inset-top, 0px)) 14px 10px; border-bottom:1px solid var(--line);
+  }
+  .st-head h3{ text-align:center; font-family:var(--display); font-weight:700; font-size:1.15rem; }
+  .st-close{ width:40px; height:40px; border:none; background:none; color:var(--paper); font-size:1.5rem; cursor:pointer; border-radius:50%; }
+  .st-close:hover{ background:rgba(237,230,214,0.08); }
+  .st-body{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:8px 22px calc(40px + env(safe-area-inset-bottom, 0px)); }
+  .st-sec{ padding:18px 0 6px; border-bottom:1px solid var(--line); }
+  .st-sec:last-of-type{ border-bottom:none; }
+  .st-label{ font-size:0.76rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:rgba(237,230,214,0.45); margin:6px 0 4px; }
+  .st-row{
+    width:100%; display:flex; align-items:center; gap:12px; padding:15px 0; background:none; border:none;
+    color:var(--paper); font-family:var(--body); font-size:1.02rem; font-weight:600; text-align:left; cursor:pointer; text-decoration:none;
+  }
+  .st-row .st-txt{ flex:1; min-width:0; }
+  .st-row small{ display:block; font-weight:400; font-size:0.82rem; color:rgba(237,230,214,0.55); margin-top:2px; }
+  .st-row .st-chev{ color:rgba(237,230,214,0.6); font-size:1.3rem; line-height:1; }
+  .st-row.danger{ color:#E0796E; }
+  .st-row:focus-visible, .st-btn:focus-visible, .st-link:focus-visible{ outline:2px solid var(--amber); outline-offset:3px; border-radius:8px; }
+  .st-info{ font-size:0.9rem; color:rgba(237,230,214,0.75); padding:6px 0 10px; }
+  .st-info b{ color:var(--paper); word-break:break-all; }
+  .st-plan{ display:inline-block; font-size:0.82rem; font-weight:600; padding:5px 12px; border-radius:999px; background:rgba(201,162,39,0.14); color:var(--amber); margin:4px 0 6px; }
+  .st-plan.paid{ background:rgba(127,194,142,0.16); color:var(--teal); }
+  .st-btn{
+    display:block; width:100%; margin:12px 0 6px; padding:14px; border-radius:16px; cursor:pointer;
+    background:transparent; border:2px solid rgba(237,230,214,0.18); border-bottom-width:4px;
+    color:#8FD3FF; font-family:var(--body); font-weight:700; font-size:0.92rem; letter-spacing:0.08em; text-transform:uppercase;
+    transition:transform .12s var(--ease-out);
+  }
+  .st-btn:active{ transform:translateY(2px); border-bottom-width:2px; }
+  .st-btn.gold{ background:var(--amber); color:var(--ink); border-color:#9E7E1C; }
+  .st-btn[disabled]{ opacity:.55; cursor:default; }
+  .st-msg{ font-size:0.86rem; color:var(--teal); min-height:0; padding:2px 0 8px; }
+  .st-msg.err{ color:#E0796E; }
+  .st-msg:empty{ display:none; }
+  /* interruptor */
+  .st-switch{ position:relative; width:50px; height:30px; flex:0 0 auto; }
+  .st-switch input{ position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; z-index:1; }
+  .st-switch span{ position:absolute; inset:0; border-radius:999px; background:rgba(237,230,214,0.2); transition:background .2s var(--ease-out); }
+  .st-switch span::after{ content:''; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; transition:transform .2s var(--ease-out); }
+  .st-switch input:checked + span{ background:var(--teal); }
+  .st-switch input:checked + span::after{ transform:translateX(20px); }
+  .st-switch input:focus-visible + span{ outline:2px solid var(--amber); outline-offset:2px; }
+  /* LinkedIn */
+  .st-li{ display:none; padding:2px 0 12px; }
+  .st-li.open{ display:block; }
+  .st-li-row{ display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin:8px 0; }
+  .st-li-row button{ min-width:0; padding:10px 0; border-radius:12px; border:2px solid rgba(237,230,214,0.18); background:none; color:var(--paper); font-family:var(--body); font-weight:700; cursor:pointer; }
+  .st-li-row button.on{ border-color:var(--amber); color:var(--amber); background:rgba(201,162,39,0.1); }
+  .st-input{ width:100%; padding:13px 14px; border-radius:12px; border:1px solid var(--line); background:var(--ink); color:var(--paper); font-family:var(--body); font-size:1rem; margin-top:8px; }
+  /* links do rodapé */
+  .st-links{ padding:22px 0 0; display:flex; flex-direction:column; gap:18px; }
+  .st-link{ background:none; border:none; padding:0; text-align:left; cursor:pointer; color:#8FD3FF; font-family:var(--body); font-weight:700; font-size:0.92rem; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; }
+  .st-version{ margin-top:26px; font-size:0.78rem; color:rgba(237,230,214,0.35); }
+  .st-thanks{ display:none; font-size:0.9rem; color:rgba(237,230,214,0.8); padding:12px 14px; margin-top:-6px; border-radius:14px; background:rgba(237,230,214,0.05); }
+  .st-thanks.open{ display:block; }
+  .st-thanks p + p{ margin-top:8px; }
+  .auth-forgot{ display:block; margin:10px auto 0; background:none; border:none; color:rgba(237,230,214,0.6); font-family:var(--body); font-size:0.84rem; text-decoration:underline; cursor:pointer; }
+  .auth-google{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:12px; padding:12px; border-radius:12px; border:1px solid var(--line); background:#fff; color:#1f1f1f; font-family:var(--body); font-weight:600; font-size:0.92rem; cursor:pointer; }
+  .auth-settings-btn{ margin-top:10px; }
+  body.st-lock{ overflow:hidden; }
+  .st-sheet [hidden], .auth-google[hidden], .st-overlay[hidden]{ display:none !important; }
+  @media (max-width:560px){ .st-sheet{ max-width:none; border-left:none; } }
+  @media (prefers-reduced-motion: reduce){ .st-sheet, .st-overlay{ transition:none !important; } }
+</style>
+
+<div class="st-overlay" id="st-overlay" hidden></div>
+<aside class="st-sheet" id="st-sheet" role="dialog" aria-modal="true" aria-labelledby="st-title" hidden>
+  <div class="st-head">
+    <button type="button" class="st-close" id="st-close" aria-label="Fechar" data-i18n-aria="close">✕</button>
+    <h3 id="st-title" data-i18n="stTitle">Configurações</h3>
+    <span></span>
+  </div>
+  <div class="st-body">
+
+    <!-- CONTA -->
+    <div class="st-sec">
+      <div class="st-label" data-i18n="stSecAccount">Conta</div>
+      <div id="st-acc-out">
+        <p class="st-info" data-i18n="stNotLogged">Você ainda não está logado. Entre pra salvar o progresso e aparecer no ranking.</p>
+        <button type="button" class="st-btn gold" id="st-login" data-i18n="stLogin">Entrar ou criar conta</button>
+        <button type="button" class="auth-google st-google" hidden><span aria-hidden="true">G</span> <span data-i18n="stGoogle">Continuar com Google</span></button>
+      </div>
+      <div id="st-acc-in" hidden>
+        <p class="st-info"><span data-i18n="stLoggedAs">Logado como</span> <b id="st-email"></b></p>
+        <button type="button" class="st-row" id="st-pw"><span class="st-txt" data-i18n="stChangePw">Trocar senha</span><span class="st-chev">›</span></button>
+        <div id="st-newpw" hidden>
+          <p class="st-info" data-i18n="stNewPwTitle">Crie sua senha nova</p>
+          <input type="password" class="st-input" id="st-newpw-input" minlength="6" autocomplete="new-password" placeholder="••••••" >
+          <button type="button" class="st-btn gold" id="st-newpw-save" data-i18n="stNewPwSave">Salvar senha nova</button>
+        </div>
+        <div class="st-msg" id="st-pw-msg"></div>
+      </div>
+    </div>
+
+    <!-- PERFIL -->
+    <div class="st-sec">
+      <div class="st-label" data-i18n="stSecProfile">Perfil</div>
+      <button type="button" class="st-row" id="st-li-toggle" aria-expanded="false">
+        <span class="st-txt"><span data-i18n="stLinkedin">Nível no LinkedIn</span><small data-i18n="stLinkedinSub">Mostre no seu perfil que você pratica com o Falaut.</small></span><span class="st-chev">›</span>
+      </button>
+      <div class="st-li" id="st-li">
+        <div class="st-label" data-i18n="stLinkedinLevel">Seu nível</div>
+        <div class="st-li-row" id="st-li-levels"></div>
+        <button type="button" class="st-btn gold" id="st-li-go" data-i18n="stLinkedinBtn">Adicionar ao LinkedIn</button>
+      </div>
+      <button type="button" class="st-row" id="st-invite">
+        <span class="st-txt"><span data-i18n="stInvite">Convidar amigos</span><small data-i18n="stInviteSub">Copia o seu link de convite.</small></span><span class="st-chev">›</span>
+      </button>
+      <div class="st-msg" id="st-invite-msg"></div>
+    </div>
+
+    <!-- PRIVACIDADE -->
+    <div class="st-sec">
+      <div class="st-label" data-i18n="stSecPrivacy">Privacidade</div>
+      <label class="st-row"><span class="st-txt" data-i18n="stPrivRank">Aparecer no ranking da semana</span><span class="st-switch"><input type="checkbox" id="st-priv-rank"><span></span></span></label>
+      <label class="st-row"><span class="st-txt" data-i18n="stPrivFeed">Mostrar meu nome no "Acabou de acontecer"</span><span class="st-switch"><input type="checkbox" id="st-priv-feed"><span></span></span></label>
+      <button type="button" class="st-row" id="st-export"><span class="st-txt"><span data-i18n="stExport">Baixar meus dados</span><small data-i18n="stExportSub">Arquivo .json com todo o seu progresso.</small></span><span class="st-chev">›</span></button>
+      <button type="button" class="st-row" id="st-reset"><span class="st-txt" data-i18n="stResetLocal">Apagar progresso deste aparelho</span><span class="st-chev">›</span></button>
+      <button type="button" class="st-row danger" id="st-delete" hidden><span class="st-txt" data-i18n="stDelete">Excluir minha conta</span><span class="st-chev">›</span></button>
+      <div class="st-msg" id="st-priv-msg"></div>
+    </div>
+
+    <!-- ASSINATURA -->
+    <div class="st-sec">
+      <div class="st-label" data-i18n="stSecSub">Assinatura</div>
+      <span class="st-plan" id="st-plan"></span>
+      <button type="button" class="st-row" id="st-manage"><span class="st-txt"><span data-i18n="stManage">Gerenciar ou cancelar assinatura</span><small data-i18n="stManageSub">Trocar cartão, ver faturas ou cancelar.</small></span><span class="st-chev">›</span></button>
+      <a class="st-row" id="st-gift" hidden target="_blank" rel="noopener"><span class="st-txt" data-i18n="stGift">Dar o Falaut de presente</span><span class="st-chev">›</span></a>
+      <a class="st-row" id="st-plans" href="#preco"><span class="st-txt" data-i18n="stSeePlans">Ver planos</span><span class="st-chev">›</span></a>
+      <button type="button" class="st-btn" id="st-restore" data-i18n="stRestore">Restaurar assinatura</button>
+      <div class="st-msg" id="st-sub-msg"></div>
+    </div>
+
+    <!-- SUPORTE -->
+    <div class="st-sec">
+      <div class="st-label" data-i18n="stSecSupport">Suporte</div>
+      <a class="st-row" id="st-help" href="#faq"><span class="st-txt" data-i18n="stHelp">Central de Ajuda</span><span class="st-chev">›</span></a>
+      <button type="button" class="st-row" id="st-feedback"><span class="st-txt" data-i18n="stFeedback">Fazer comentários</span><span class="st-chev">›</span></button>
+      <a class="st-row" href="https://chat.whatsapp.com/IcLGGrxhBo8Lfyy9O9datY" target="_blank" rel="noopener"><span class="st-txt" data-i18n="stGroup">Grupo no WhatsApp</span><span class="st-chev">›</span></a>
+      <button type="button" class="st-btn" id="st-logout" hidden data-i18n="stLogout">Sair</button>
+    </div>
+
+    <div class="st-links">
+      <a class="st-link" href="/termos.html" data-i18n="stTerms">Termos de uso</a>
+      <a class="st-link" href="/privacidade.html" data-i18n="stPrivacy">Política de privacidade</a>
+      <a class="st-link" href="/impressum.html">Impressum</a>
+      <a class="st-link" href="/reembolso.html" data-i18n="refundPolicy">Política de reembolso</a>
+      <button type="button" class="st-link" id="st-thanks-btn" aria-expanded="false" data-i18n="stThanks">Agradecimentos</button>
+      <div class="st-thanks" id="st-thanks" data-i18n-html="stThanksBody"></div>
+    </div>
+    <p class="st-version">Falaut v16.2.0</p>
+  </div>
+</aside>
+
+<script>
+/* ============================================================
+   v16.2.0 — CONFIGURAÇÕES
+   Links que você (Wagner) preenche quando tiver:
+   ============================================================ */
+const SETTINGS_LINKS = {
+  // Stripe → Configurações → Billing → Portal do cliente → "Ativar link" → copie o link
+  // (começa com https://billing.stripe.com/p/login/...). Vazio = abre "Fazer comentários" com o pedido pronto.
+  portal: '',
+  // Payment Link de presente (ex.: 1 mês de Básico, pagamento único). Vazio = a linha fica escondida.
+  presente: ''
+};
+// Login com Google: ligue só DEPOIS de ativar o Google no Supabase (ver SETUP-CONFIGURACOES.md).
+const GOOGLE_LOGIN_ON = false;
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const sheet = $('st-sheet'), overlay = $('st-overlay');
+  if(!sheet) return;
+  const tr = (k, v) => (typeof t === 'function' ? t(k, v) : k);
+  const sb = (typeof supabaseClient !== 'undefined') ? supabaseClient : null;
+  const user = () => (typeof currentUser !== 'undefined' ? currentUser : null);
+
+  /* ---------- textos (4 idiomas) ---------- */
+  const S = {
+    pt: { stTitle:'Configurações', stSecAccount:'Conta', stNotLogged:'Você ainda não está logado. Entre pra salvar o progresso e aparecer no ranking.', stLogin:'Entrar ou criar conta', stGoogle:'Continuar com Google', stLoggedAs:'Logado como', stChangePw:'Trocar senha', stPwSent:'Mandamos um link pro seu e-mail. Abra o link neste aparelho pra criar a senha nova.', stNewPwTitle:'Crie sua senha nova (mínimo 6 caracteres):', stNewPwSave:'Salvar senha nova', stPwSaved:'Senha trocada ✓', stPwShort:'A senha precisa ter pelo menos 6 caracteres.', stForgot:'Esqueci minha senha', stForgotNeedEmail:'Digite seu e-mail no campo acima primeiro.', stSecProfile:'Perfil', stLinkedin:'Nível no LinkedIn', stLinkedinSub:'Mostre no seu perfil que você pratica com o Falaut.', stLinkedinLevel:'Seu nível', stLinkedinBtn:'Adicionar ao LinkedIn', stLiCert:'{lang} ({lvl}) — prática no Falaut', stInvite:'Convidar amigos', stInviteSub:'Copia o seu link de convite.', stCopied:'Link copiado ✓ Agora é só colar no WhatsApp.', stSecPrivacy:'Privacidade', stPrivRank:'Aparecer no ranking da semana', stPrivFeed:'Mostrar meu nome no "Acabou de acontecer"', stExport:'Baixar meus dados', stExportSub:'Arquivo .json com todo o seu progresso.', stResetLocal:'Apagar progresso deste aparelho', stResetConfirm:'Apagar todo o progresso salvo neste aparelho? Se você tem conta, ela sai daqui, mas o progresso na nuvem continua salvo.', stDelete:'Excluir minha conta', stDeleteConfirm:'Excluir a conta {email} e todo o progresso na nuvem? Não tem como desfazer.\n\nSe você tem assinatura, cancele antes em "Gerenciar ou cancelar assinatura".', stDeleteType:'Pra confirmar, digite EXCLUIR', stDeleteWord:'EXCLUIR', stDeleting:'Excluindo…', stDeleted:'Conta excluída. Até a próxima 👋', stDeleteErr:'Não deu pra excluir agora. Tente de novo ou me escreva em "Fazer comentários".', stSecSub:'Assinatura', stPlanFree:'Plano grátis', stPlanTrial:'Teste grátis: faltam {n} dias', stPlanPaid:'Assinatura ativa ✓', stManage:'Gerenciar ou cancelar assinatura', stManageSub:'Trocar cartão, ver faturas ou cancelar.', stCancelMsg:'Quero gerenciar/cancelar minha assinatura. E-mail: {email}', stGift:'Dar o Falaut de presente', stSeePlans:'Ver planos', stRestore:'Restaurar assinatura', stRestoring:'Procurando…', stRestoreOk:'Assinatura encontrada e liberada ✓', stRestoreNone:'Não achamos assinatura ativa para {email}. Pagou com outro e-mail? Me avise em "Fazer comentários".', stRestoreLogin:'Entre com o e-mail que você usou no pagamento e toque de novo em "Restaurar".', stSecSupport:'Suporte', stHelp:'Central de Ajuda', stFeedback:'Fazer comentários', stGroup:'Grupo no WhatsApp', stLogout:'Sair', stTerms:'Termos de uso', stPrivacy:'Política de privacidade', stThanks:'Agradecimentos', stThanksBody:'<p>Obrigado a todo mundo do grupo do WhatsApp que testou, reportou bug e deu ideia desde a primeira versão. 💚</p><p>O Falaut roda com Supabase (contas e ranking), Stripe (pagamentos), Vercel (hospedagem), Formspree (formulários) e a fonte Poppins.</p>', stOpenSettings:'Configurações' },
+    en: { stTitle:'Settings', stSecAccount:'Account', stNotLogged:"You're not logged in yet. Log in to save your progress and show up in the ranking.", stLogin:'Log in or sign up', stGoogle:'Continue with Google', stLoggedAs:'Logged in as', stChangePw:'Change password', stPwSent:'We sent a link to your email. Open it on this device to set a new password.', stNewPwTitle:'Choose a new password (at least 6 characters):', stNewPwSave:'Save new password', stPwSaved:'Password changed ✓', stPwShort:'The password needs at least 6 characters.', stForgot:'Forgot my password', stForgotNeedEmail:'Type your email in the field above first.', stSecProfile:'Profile', stLinkedin:'Level on LinkedIn', stLinkedinSub:'Show on your profile that you practice with Falaut.', stLinkedinLevel:'Your level', stLinkedinBtn:'Add to LinkedIn', stLiCert:'{lang} ({lvl}) — practice on Falaut', stInvite:'Invite friends', stInviteSub:'Copies your invite link.', stCopied:'Link copied ✓ Just paste it on WhatsApp.', stSecPrivacy:'Privacy', stPrivRank:'Show me in the weekly ranking', stPrivFeed:'Show my name in "Just happened"', stExport:'Download my data', stExportSub:'A .json file with all your progress.', stResetLocal:'Clear progress on this device', stResetConfirm:'Delete all progress saved on this device? If you have an account, you will be logged out here, but your cloud progress stays saved.', stDelete:'Delete my account', stDeleteConfirm:'Delete the account {email} and all cloud progress? This cannot be undone.\n\nIf you have a subscription, cancel it first under "Manage or cancel subscription".', stDeleteType:'To confirm, type DELETE', stDeleteWord:'DELETE', stDeleting:'Deleting…', stDeleted:'Account deleted. See you 👋', stDeleteErr:"Couldn't delete right now. Try again or write to me via \"Send feedback\".", stSecSub:'Subscription', stPlanFree:'Free plan', stPlanTrial:'Free trial: {n} days left', stPlanPaid:'Active subscription ✓', stManage:'Manage or cancel subscription', stManageSub:'Change card, see invoices or cancel.', stCancelMsg:'I want to manage/cancel my subscription. Email: {email}', stGift:'Give Falaut as a gift', stSeePlans:'See plans', stRestore:'Restore subscription', stRestoring:'Looking…', stRestoreOk:'Subscription found and unlocked ✓', stRestoreNone:'No active subscription found for {email}. Paid with another email? Let me know via "Send feedback".', stRestoreLogin:'Log in with the email you used to pay, then tap "Restore" again.', stSecSupport:'Support', stHelp:'Help Center', stFeedback:'Send feedback', stGroup:'WhatsApp group', stLogout:'Log out', stTerms:'Terms of use', stPrivacy:'Privacy policy', stThanks:'Acknowledgements', stThanksBody:'<p>Thanks to everyone in the WhatsApp group who tested, reported bugs and shared ideas since the very first version. 💚</p><p>Falaut runs on Supabase (accounts and ranking), Stripe (payments), Vercel (hosting), Formspree (forms) and the Poppins font.</p>', stOpenSettings:'Settings' },
+    es: { stTitle:'Configuración', stSecAccount:'Cuenta', stNotLogged:'Todavía no iniciaste sesión. Entra para guardar tu progreso y aparecer en el ranking.', stLogin:'Entrar o crear cuenta', stGoogle:'Continuar con Google', stLoggedAs:'Sesión iniciada como', stChangePw:'Cambiar contraseña', stPwSent:'Te enviamos un enlace por correo. Ábrelo en este dispositivo para crear la nueva contraseña.', stNewPwTitle:'Crea tu nueva contraseña (mínimo 6 caracteres):', stNewPwSave:'Guardar nueva contraseña', stPwSaved:'Contraseña cambiada ✓', stPwShort:'La contraseña necesita al menos 6 caracteres.', stForgot:'Olvidé mi contraseña', stForgotNeedEmail:'Primero escribe tu correo en el campo de arriba.', stSecProfile:'Perfil', stLinkedin:'Nivel en LinkedIn', stLinkedinSub:'Muestra en tu perfil que practicas con Falaut.', stLinkedinLevel:'Tu nivel', stLinkedinBtn:'Añadir a LinkedIn', stLiCert:'{lang} ({lvl}) — práctica en Falaut', stInvite:'Invitar amigos', stInviteSub:'Copia tu enlace de invitación.', stCopied:'Enlace copiado ✓ Solo pégalo en WhatsApp.', stSecPrivacy:'Privacidad', stPrivRank:'Aparecer en el ranking semanal', stPrivFeed:'Mostrar mi nombre en "Acaba de pasar"', stExport:'Descargar mis datos', stExportSub:'Archivo .json con todo tu progreso.', stResetLocal:'Borrar el progreso de este dispositivo', stResetConfirm:'¿Borrar todo el progreso guardado en este dispositivo? Si tienes cuenta, se cerrará la sesión aquí, pero el progreso en la nube sigue guardado.', stDelete:'Eliminar mi cuenta', stDeleteConfirm:'¿Eliminar la cuenta {email} y todo el progreso en la nube? No se puede deshacer.\n\nSi tienes suscripción, cancélala antes en "Gestionar o cancelar suscripción".', stDeleteType:'Para confirmar, escribe ELIMINAR', stDeleteWord:'ELIMINAR', stDeleting:'Eliminando…', stDeleted:'Cuenta eliminada. ¡Hasta pronto! 👋', stDeleteErr:'No se pudo eliminar ahora. Inténtalo de nuevo o escríbeme en "Enviar comentarios".', stSecSub:'Suscripción', stPlanFree:'Plan gratis', stPlanTrial:'Prueba gratis: quedan {n} días', stPlanPaid:'Suscripción activa ✓', stManage:'Gestionar o cancelar suscripción', stManageSub:'Cambiar tarjeta, ver facturas o cancelar.', stCancelMsg:'Quiero gestionar/cancelar mi suscripción. Correo: {email}', stGift:'Regalar Falaut', stSeePlans:'Ver planes', stRestore:'Restaurar suscripción', stRestoring:'Buscando…', stRestoreOk:'Suscripción encontrada y activada ✓', stRestoreNone:'No encontramos suscripción activa para {email}. ¿Pagaste con otro correo? Avísame en "Enviar comentarios".', stRestoreLogin:'Inicia sesión con el correo que usaste al pagar y toca "Restaurar" de nuevo.', stSecSupport:'Soporte', stHelp:'Centro de ayuda', stFeedback:'Enviar comentarios', stGroup:'Grupo de WhatsApp', stLogout:'Cerrar sesión', stTerms:'Términos de uso', stPrivacy:'Política de privacidad', stThanks:'Agradecimientos', stThanksBody:'<p>Gracias a todos los del grupo de WhatsApp que probaron, reportaron errores y dieron ideas desde la primera versión. 💚</p><p>Falaut funciona con Supabase (cuentas y ranking), Stripe (pagos), Vercel (alojamiento), Formspree (formularios) y la fuente Poppins.</p>', stOpenSettings:'Configuración' },
+    de: { stTitle:'Einstellungen', stSecAccount:'Konto', stNotLogged:'Du bist noch nicht angemeldet. Melde dich an, um deinen Fortschritt zu speichern und im Ranking zu erscheinen.', stLogin:'Anmelden oder Konto erstellen', stGoogle:'Weiter mit Google', stLoggedAs:'Angemeldet als', stChangePw:'Passwort ändern', stPwSent:'Wir haben dir einen Link geschickt. Öffne ihn auf diesem Gerät, um ein neues Passwort festzulegen.', stNewPwTitle:'Neues Passwort (mindestens 6 Zeichen):', stNewPwSave:'Neues Passwort speichern', stPwSaved:'Passwort geändert ✓', stPwShort:'Das Passwort braucht mindestens 6 Zeichen.', stForgot:'Passwort vergessen', stForgotNeedEmail:'Gib zuerst oben deine E-Mail ein.', stSecProfile:'Profil', stLinkedin:'Niveau auf LinkedIn', stLinkedinSub:'Zeig in deinem Profil, dass du mit Falaut übst.', stLinkedinLevel:'Dein Niveau', stLinkedinBtn:'Zu LinkedIn hinzufügen', stLiCert:'{lang} ({lvl}) – Praxis mit Falaut', stInvite:'Freunde einladen', stInviteSub:'Kopiert deinen Einladungslink.', stCopied:'Link kopiert ✓ Einfach in WhatsApp einfügen.', stSecPrivacy:'Datenschutz', stPrivRank:'Im Wochenranking erscheinen', stPrivFeed:'Meinen Namen bei „Gerade passiert“ zeigen', stExport:'Meine Daten herunterladen', stExportSub:'.json-Datei mit deinem ganzen Fortschritt.', stResetLocal:'Fortschritt auf diesem Gerät löschen', stResetConfirm:'Den gesamten Fortschritt auf diesem Gerät löschen? Wenn du ein Konto hast, wirst du hier abgemeldet, aber dein Fortschritt in der Cloud bleibt gespeichert.', stDelete:'Mein Konto löschen', stDeleteConfirm:'Das Konto {email} und den gesamten Cloud-Fortschritt löschen? Das kann nicht rückgängig gemacht werden.\n\nWenn du ein Abo hast, kündige es vorher unter „Abo verwalten oder kündigen“.', stDeleteType:'Zur Bestätigung LÖSCHEN eingeben', stDeleteWord:'LÖSCHEN', stDeleting:'Wird gelöscht…', stDeleted:'Konto gelöscht. Bis bald 👋', stDeleteErr:'Löschen hat gerade nicht geklappt. Versuch es nochmal oder schreib mir über „Feedback geben“.', stSecSub:'Abo', stPlanFree:'Kostenloser Plan', stPlanTrial:'Gratis-Test: noch {n} Tage', stPlanPaid:'Abo aktiv ✓', stManage:'Abo verwalten oder kündigen', stManageSub:'Karte ändern, Rechnungen ansehen oder kündigen.', stCancelMsg:'Ich möchte mein Abo verwalten/kündigen. E-Mail: {email}', stGift:'Falaut verschenken', stSeePlans:'Pläne ansehen', stRestore:'Abo wiederherstellen', stRestoring:'Suche…', stRestoreOk:'Abo gefunden und freigeschaltet ✓', stRestoreNone:'Kein aktives Abo für {email} gefunden. Mit einer anderen E-Mail bezahlt? Sag mir Bescheid über „Feedback geben“.', stRestoreLogin:'Melde dich mit der E-Mail an, mit der du bezahlt hast, und tippe nochmal auf „Wiederherstellen“.', stSecSupport:'Support', stHelp:'Hilfe-Center', stFeedback:'Feedback geben', stGroup:'WhatsApp-Gruppe', stLogout:'Abmelden', stTerms:'Nutzungsbedingungen', stPrivacy:'Datenschutzerklärung', stThanks:'Danksagungen', stThanksBody:'<p>Danke an alle in der WhatsApp-Gruppe, die seit der ersten Version getestet, Bugs gemeldet und Ideen geteilt haben. 💚</p><p>Falaut läuft mit Supabase (Konten und Ranking), Stripe (Zahlungen), Vercel (Hosting), Formspree (Formulare) und der Schrift Poppins.</p>', stOpenSettings:'Einstellungen' }
+  };
+  if(typeof I18N_STRINGS !== 'undefined'){
+    Object.keys(S).forEach(l => { if(I18N_STRINGS[l]) Object.assign(I18N_STRINGS[l], S[l]); });
+  }
+  // traduz só o que é novo (o resto do site já foi traduzido)
+  function translateNew(root){
+    root.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); const v = tr(k); if(v !== k) el.textContent = v; });
+    root.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.getAttribute('data-i18n-html'); const v = tr(k); if(v !== k) el.innerHTML = v; });
+    root.querySelectorAll('[data-i18n-aria]').forEach(el => { const k = el.getAttribute('data-i18n-aria'); const v = tr(k); if(v !== k) el.setAttribute('aria-label', v); });
+  }
+  translateNew(sheet);
+
+  /* ---------- privacidade (fica salvo e sincroniza na nuvem) ---------- */
+  const PRIV_KEY = 'falaut_privacy_v1';
+  try{ if(typeof LOCAL_SYNC_KEYS !== 'undefined' && !LOCAL_SYNC_KEYS.includes(PRIV_KEY)) LOCAL_SYNC_KEYS.push(PRIV_KEY); }catch(e){}
+  window.falautPrivacy = function(){
+    let p = null; try{ p = JSON.parse(localStorage.getItem(PRIV_KEY) || 'null'); }catch(e){}
+    return { rank: !(p && p.rank === false), feed: !(p && p.feed === false) };
+  };
+  function savePriv(p){
+    try{ localStorage.setItem(PRIV_KEY, JSON.stringify(p)); }catch(e){}
+    try{ if(typeof syncToCloud === 'function') syncToCloud(); }catch(e){}
+    if(typeof window.falautRankRefresh === 'function') window.falautRankRefresh();
+  }
+
+  /* ---------- abrir / fechar ---------- */
+  let lastFocus = null;
+  function open(){
+    lastFocus = document.activeElement;
+    render();
+    overlay.hidden = false; sheet.hidden = false;
+    requestAnimationFrame(() => { overlay.classList.add('open'); sheet.classList.add('open'); });
+    document.body.classList.add('st-lock');
+    setTimeout(() => { try{ $('st-close').focus(); }catch(e){} }, 60);
+  }
+  function close(){
+    overlay.classList.remove('open'); sheet.classList.remove('open');
+    document.body.classList.remove('st-lock');
+    setTimeout(() => { if(!sheet.classList.contains('open')){ overlay.hidden = true; sheet.hidden = true; } }, 340);
+    if(lastFocus && lastFocus.focus) try{ lastFocus.focus(); }catch(e){}
+  }
+  window.falautOpenSettings = open;
+  $('st-close').addEventListener('click', close);
+  overlay.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && sheet.classList.contains('open')) close(); });
+  const gear = $('nav-settings'); if(gear) gear.addEventListener('click', open);
+  const authSet = $('auth-settings-btn');
+  if(authSet) authSet.addEventListener('click', () => { const o = $('auth-overlay'); if(o) o.classList.remove('open'); open(); });
+
+  function msg(id, text, err){ const el = $(id); if(!el) return; el.textContent = text || ''; el.classList.toggle('err', !!err); }
+  function openAuth(){ close(); const o = $('auth-overlay'); if(o) o.classList.add('open'); }
+
+  /* ---------- desenhar o estado atual ---------- */
+  function planState(){
+    if(typeof isFounder === 'undefined' || !isFounder) return { key:'stPlanFree', paid:false };
+    if(typeof trialOnly !== 'undefined' && trialOnly) return { key:'stPlanTrial', paid:false, n:(typeof trialInfo === 'function' ? trialInfo().daysLeft : 0) };
+    return { key:'stPlanPaid', paid:true };
+  }
+  function render(){
+    translateNew(sheet);
+    const u = user();
+    $('st-acc-out').hidden = !!u;
+    $('st-acc-in').hidden = !u;
+    $('st-delete').hidden = !u;
+    $('st-logout').hidden = !u;
+    if(u) $('st-email').textContent = u.email || '';
+    document.querySelectorAll('.st-google, .auth-google').forEach(b => { b.hidden = !GOOGLE_LOGIN_ON || !!u; });
+    const pv = window.falautPrivacy();
+    $('st-priv-rank').checked = pv.rank;
+    $('st-priv-feed').checked = pv.feed;
+    const ps = planState();
+    const plan = $('st-plan');
+    plan.textContent = tr(ps.key, { n: ps.n });
+    plan.classList.toggle('paid', ps.paid);
+    const gift = $('st-gift');
+    if(SETTINGS_LINKS.presente){ gift.href = SETTINGS_LINKS.presente; gift.hidden = false; } else gift.hidden = true;
+    renderLevels();
+  }
+  window.falautSettingsRender = render;
+
+  /* ---------- conta ---------- */
+  $('st-login').addEventListener('click', openAuth);
+  async function google(){
+    if(!sb) return;
+    try{ await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/' } }); }catch(e){}
+  }
+  document.querySelectorAll('.st-google').forEach(b => b.addEventListener('click', google));
+
+  $('st-pw').addEventListener('click', async () => {
+    const u = user(); if(!sb || !u) return;
+    $('st-pw').disabled = true;
+    try{
+      const { error } = await sb.auth.resetPasswordForEmail(u.email, { redirectTo: location.origin + '/' });
+      if(error) msg('st-pw-msg', (typeof friendlyAuthError === 'function' ? friendlyAuthError(error) : error.message), true);
+      else msg('st-pw-msg', tr('stPwSent'));
+    }catch(e){ msg('st-pw-msg', tr('stDeleteErr'), true); }
+    $('st-pw').disabled = false;
+  });
+  $('st-newpw-save').addEventListener('click', async () => {
+    const pw = $('st-newpw-input').value;
+    if(!pw || pw.length < 6){ msg('st-pw-msg', tr('stPwShort'), true); return; }
+    try{
+      const { error } = await sb.auth.updateUser({ password: pw });
+      if(error){ msg('st-pw-msg', (typeof friendlyAuthError === 'function' ? friendlyAuthError(error) : error.message), true); return; }
+      $('st-newpw').hidden = true; $('st-newpw-input').value = '';
+      msg('st-pw-msg', tr('stPwSaved'));
+    }catch(e){ msg('st-pw-msg', tr('stDeleteErr'), true); }
+  });
+  // voltou pelo link do e-mail → abre as configurações já no campo de senha nova
+  if(sb && sb.auth && sb.auth.onAuthStateChange){
+    sb.auth.onAuthStateChange((ev, session) => {
+      if(ev === 'PASSWORD_RECOVERY'){
+        if(session && session.user && typeof currentUser !== 'undefined'){ try{ currentUser = session.user; if(typeof updateAuthUI === 'function') updateAuthUI(); }catch(e){} }
+        open(); $('st-newpw').hidden = false; setTimeout(() => $('st-newpw-input').focus(), 300);
+      }
+      if(ev === 'SIGNED_IN' || ev === 'SIGNED_OUT'){ if(sheet.classList.contains('open')) setTimeout(render, 50); }
+    });
+  }
+
+  // "Esqueci minha senha" + Google dentro da janela de login
+  (function addToAuthModal(){
+    const form = $('auth-form'); if(!form) return;
+    const forgot = document.createElement('button');
+    forgot.type = 'button'; forgot.className = 'auth-forgot'; forgot.setAttribute('data-i18n', 'stForgot'); forgot.textContent = tr('stForgot');
+    form.appendChild(forgot);
+    forgot.addEventListener('click', async () => {
+      const em = ($('auth-email').value || '').trim().toLowerCase();
+      const errEl = $('auth-error');
+      if(!em){ errEl.textContent = tr('stForgotNeedEmail'); return; }
+      if(!sb) return;
+      try{
+        const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + '/' });
+        errEl.textContent = error ? (typeof friendlyAuthError === 'function' ? friendlyAuthError(error) : error.message) : tr('stPwSent');
+      }catch(e){ errEl.textContent = tr('dynAuthNetwork'); }
+    });
+    const g = document.createElement('button');
+    g.type = 'button'; g.className = 'auth-google'; g.hidden = !GOOGLE_LOGIN_ON;
+    g.innerHTML = '<span aria-hidden="true">G</span> <span data-i18n="stGoogle"></span>';
+    g.querySelector('[data-i18n]').textContent = tr('stGoogle');
+    form.parentNode.insertBefore(g, form.nextSibling);
+    g.addEventListener('click', google);
+  })();
+
+  $('st-logout').addEventListener('click', () => { const b = $('auth-logout-btn'); if(b) b.click(); setTimeout(render, 300); });
+
+  /* ---------- perfil: LinkedIn ---------- */
+  const LEVELS = ['A1','A2','B1','B2','C1','C2'];
+  const LI_KEY = 'falaut_li_level';
+  function getLvl(){ try{ return localStorage.getItem(LI_KEY) || 'A1'; }catch(e){ return 'A1'; } }
+  function renderLevels(){
+    const box = $('st-li-levels'); box.textContent = '';
+    const cur = getLvl();
+    LEVELS.forEach(l => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = l;
+      b.className = l === cur ? 'on' : ''; b.setAttribute('aria-pressed', l === cur ? 'true' : 'false');
+      b.addEventListener('click', () => { try{ localStorage.setItem(LI_KEY, l); }catch(e){} renderLevels(); });
+      box.appendChild(b);
+    });
+  }
+  $('st-li-toggle').addEventListener('click', () => {
+    const box = $('st-li'); const on = !box.classList.contains('open');
+    box.classList.toggle('open', on); $('st-li-toggle').setAttribute('aria-expanded', on ? 'true' : 'false');
+  });
+  $('st-li-go').addEventListener('click', () => {
+    const l = (typeof currentLang !== 'undefined' && ['de','en','pt'].includes(currentLang)) ? currentLang : 'de';
+    const langName = tr('langName' + l.charAt(0).toUpperCase() + l.slice(1));
+    const d = new Date();
+    const q = new URLSearchParams({
+      startTask: 'CERTIFICATION_NAME',
+      name: tr('stLiCert', { lang: langName, lvl: getLvl() }),
+      organizationName: 'Falaut',
+      issueYear: String(d.getFullYear()),
+      issueMonth: String(d.getMonth() + 1),
+      certUrl: location.origin + '/'
+    });
+    window.open('https://www.linkedin.com/profile/add?' + q.toString(), '_blank', 'noopener');
+  });
+
+  /* ---------- perfil: convite ---------- */
+  $('st-invite').addEventListener('click', async () => {
+    let link = location.origin + '/';
+    try{ if(typeof myInviteLink === 'function') link = myInviteLink(); }catch(e){}
+    try{ await navigator.clipboard.writeText(link); msg('st-invite-msg', tr('stCopied')); }
+    catch(e){
+      if(navigator.share){ try{ await navigator.share({ url: link }); }catch(_){} }
+      else msg('st-invite-msg', link);
+    }
+  });
+
+  /* ---------- privacidade ---------- */
+  $('st-priv-rank').addEventListener('change', e => { const p = window.falautPrivacy(); p.rank = e.target.checked; savePriv(p); });
+  $('st-priv-feed').addEventListener('change', e => { const p = window.falautPrivacy(); p.feed = e.target.checked; savePriv(p); });
+
+  $('st-export').addEventListener('click', () => {
+    let progress = {};
+    try{ progress = (typeof collectLocalProgress === 'function') ? collectLocalProgress() : {}; }catch(e){}
+    const parsed = {};
+    Object.keys(progress).forEach(k => { try{ parsed[k] = JSON.parse(progress[k]); }catch(e){ parsed[k] = progress[k]; } });
+    const u = user();
+    const out = { app: 'Falaut', exportado_em: new Date().toISOString(), conta: u ? { email: u.email, id: u.id } : null, progresso: parsed };
+    const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'falaut-meus-dados-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  });
+
+  function clearLocal(){
+    const keys = (typeof LOCAL_SYNC_KEYS !== 'undefined') ? LOCAL_SYNC_KEYS.slice() : [];
+    keys.push(PRIV_KEY, LI_KEY);
+    keys.forEach(k => { try{ localStorage.removeItem(k); }catch(e){} });
+  }
+  $('st-reset').addEventListener('click', async () => {
+    if(!confirm(tr('stResetConfirm'))) return;
+    // sai da conta ANTES de apagar, senão o progresso vazio subiria pra nuvem
+    if(user() && sb){ try{ await sb.auth.signOut(); }catch(e){} try{ currentUser = null; }catch(e){} }
+    clearLocal();
+    location.reload();
+  });
+
+  $('st-delete').addEventListener('click', async () => {
+    const u = user(); if(!u || !sb) return;
+    if(!confirm(tr('stDeleteConfirm', { email: u.email }))) return;
+    const typed = prompt(tr('stDeleteType'));
+    if(!typed || typed.trim().toUpperCase() !== tr('stDeleteWord').toUpperCase()) return;
+    msg('st-priv-msg', tr('stDeleting'));
+    try{
+      const { data } = await sb.auth.getSession();
+      const token = data && data.session && data.session.access_token;
+      const r = await fetch('/api/excluir-conta', { method: 'POST', headers: { Authorization: 'Bearer ' + token } });
+      if(!r.ok) throw new Error('status ' + r.status);
+      try{ await sb.auth.signOut(); }catch(e){}
+      try{ currentUser = null; }catch(e){}
+      clearLocal();
+      alert(tr('stDeleted'));
+      location.reload();
+    }catch(e){
+      console.error('[Falaut excluir conta]', e);
+      msg('st-priv-msg', tr('stDeleteErr'), true);
+    }
+  });
+
+  /* ---------- assinatura ---------- */
+  $('st-manage').addEventListener('click', () => {
+    if(SETTINGS_LINKS.portal){
+      const u = user();
+      const url = SETTINGS_LINKS.portal + (u && u.email ? (SETTINGS_LINKS.portal.includes('?') ? '&' : '?') + 'prefilled_email=' + encodeURIComponent(u.email) : '');
+      window.open(url, '_blank', 'noopener');
+      return;
+    }
+    // sem link do portal ainda: abre "Fazer comentários" com o pedido pronto
+    openFeedback(tr('stCancelMsg', { email: (user() && user().email) || '' }));
+  });
+  $('st-plans').addEventListener('click', close);
+  $('st-restore').addEventListener('click', async () => {
+    const u = user();
+    if(!u){ msg('st-sub-msg', tr('stRestoreLogin')); setTimeout(openAuth, 1200); return; }
+    const btn = $('st-restore'); btn.disabled = true; msg('st-sub-msg', tr('stRestoring'));
+    try{ if(typeof checkFounderStatus === 'function') await checkFounderStatus(); }catch(e){}
+    btn.disabled = false;
+    const ps = planState();
+    if(ps.paid) msg('st-sub-msg', tr('stRestoreOk'));
+    else msg('st-sub-msg', tr('stRestoreNone', { email: u.email }), true);
+    render();
+  });
+
+  /* ---------- suporte ---------- */
+  $('st-help').addEventListener('click', close);
+  function openFeedback(prefill){
+    close();
+    const p = $('feedback-panel'); if(!p) return;
+    p.classList.add('open');
+    if(prefill){
+      const m = $('feedback-message'); if(m && !m.value) m.value = prefill;
+      const tsel = $('feedback-type'); if(tsel) tsel.value = 'Outro';
+      const em = $('feedback-email'); const u = user(); if(em && u && !em.value) em.value = u.email;
+    }
+    setTimeout(() => { const m = $('feedback-message'); if(m) m.focus(); }, 350);
+  }
+  $('st-feedback').addEventListener('click', () => openFeedback(''));
+
+  $('st-thanks-btn').addEventListener('click', () => {
+    const box = $('st-thanks'); const on = !box.classList.contains('open');
+    box.classList.toggle('open', on); $('st-thanks-btn').setAttribute('aria-expanded', on ? 'true' : 'false');
+  });
+
+  // abrir direto pelo link: falaut.de/#configuracoes
+  if(location.hash === '#configuracoes') setTimeout(open, 600);
+
+  // troca de idioma da interface → redesenha
+  if(typeof applyInterfaceLanguage === 'function'){
+    const orig = applyInterfaceLanguage;
+    applyInterfaceLanguage = function(){ const r = orig.apply(this, arguments); try{ if(sheet.classList.contains('open')) render(); }catch(e){} return r; };
+  }
+})();
+</script>
+
 <script src="/pwa.js" defer></script>
 
 <script>

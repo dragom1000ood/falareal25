@@ -1,5 +1,40 @@
 # Changelog
 
+## v16.2.0 — 06.12.2026
+
+### Novo: tela de Configurações (estilo Duolingo)
+Abre pela **engrenagem ⚙️** no topo (ao lado do seletor de idioma), pelo botão **⚙️ Configurações** na janela "Sua conta" (quando logado), pelo link **Configurações** no rodapé e pelo endereço `/#configuracoes`. Desliza da direita; no celular ocupa a tela toda. Fecha no ✕, tocando fora ou com Esc.
+
+- **Conta:** mostra o e-mail logado. **Trocar senha** manda um link por e-mail; ao voltar pelo link, as Configurações abrem sozinhas no campo de senha nova. Sem login: botão "Entrar ou criar conta". **Continuar com Google** fica pronto, mas escondido até `GOOGLE_LOGIN_ON = true`.
+- **Perfil:** **Nível no LinkedIn** (escolhe A1–C2 e abre o "Adicionar certificação" do LinkedIn já preenchido com o idioma atual e "Falaut") e **Convidar amigos** (copia o link de convite com o código da pessoa).
+- **Privacidade:** dois interruptores, **Aparecer no ranking da semana** (desligado = apaga a própria linha do ranking e para de mandar XP) e **Mostrar meu nome no "Acabou de acontecer"** (desligado = aparece "Alguém" 🙂). Ficam salvos em `falaut_privacy_v1`, que também sincroniza na nuvem. Também tem **Baixar meus dados** (arquivo .json), **Apagar progresso deste aparelho** (sai da conta antes, pra não apagar a nuvem) e **Excluir minha conta** (pede confirmação e a palavra EXCLUIR, chama `/api/excluir-conta`).
+- **Assinatura:** selo com o plano atual (grátis / teste grátis com dias restantes / ativa), **Gerenciar ou cancelar assinatura** (portal do Stripe; sem link, abre "Fazer comentários" com o pedido pronto), **Dar o Falaut de presente** (só aparece com link), **Ver planos** e **Restaurar assinatura** (confere de novo no Stripe pelo e-mail logado).
+- **Suporte:** Central de Ajuda (vai pro FAQ), Fazer comentários (abre o formulário 🐞), Grupo no WhatsApp e **Sair**.
+- **Rodapé da tela:** Termos de uso, Política de privacidade, Impressum, Política de reembolso e Agradecimentos.
+- Textos nos 4 idiomas da interface (pt, en, es, de).
+
+### Novo: "Esqueci minha senha" na janela de login
+Usa o e-mail digitado no campo e manda o link de nova senha.
+
+### Novo: páginas legais
+- `/impressum.html` (§ 5 DDG), `/privacidade.html` (Datenschutzerklärung, em alemão com resumo em português) e `/termos.html` (em português).
+- Links no rodapé do site, nas 3 trilhas.
+- ⚠️ Endereço e linha do imposto no Impressum/Datenschutz estão em vermelho para você preencher.
+
+### Novo: `/api/excluir-conta`
+Confere o login, apaga `user_progress`, `ranking_semanal` e `profiles` da pessoa e depois a conta no Supabase Auth. A tabela `assinantes` fica (contabilidade).
+
+### Corrigido: funções de pagamento fora da pasta `api/`
+`plano.js`, `stripe-webhook.js` e `_assinantes.js` estavam na raiz do repositório, onde a Vercel não os executa. Agora vêm dentro de `api/`.
+
+### Técnico
+- Ranking: `upsertMine()` respeita a privacidade; nova `window.falautRankRefresh()`. Precisa da policy de delete em `supabase_configuracoes.sql`.
+- Feed ao vivo: `falautLiveEvent` manda nome vazio quando a pessoa desligou o nome.
+- No celular (≤480 px), o botão "Instalar app" do topo vira só ícone, para caber a engrenagem.
+- Links do rodapé quebram linha no celular.
+- `sw.js`: `CACHE_VERSION` → `falaut-v16.2.0` (o app instalado pega a versão nova).
+- Versão no rodapé: v16.1.0 → v16.2.0.
+
 ## v16.1.0 — 05.12.2026
 
 ### Novo: seção "Ao vivo agora" (#ao-vivo)
