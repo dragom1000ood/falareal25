@@ -1,5 +1,42 @@
 # Changelog
 
+## v16.3.0 — 07.12.2026
+
+### Novo: Retrospectiva do aluno (estilo Spotify Wrapped)
+Uma sequência de telas em tela cheia que mostra o ano de estudos da pessoa no Falaut.
+
+**Onde abre:**
+- Botão dourado **🎉 Sua Retrospectiva 2026**, logo abaixo da Lição do dia (`#licao`)
+- **Configurações → Perfil → Minha Retrospectiva**
+- Pelo endereço `/#retrospectiva` (bom pra mandar no grupo do WhatsApp e no Instagram)
+
+**O que mostra (uma tela por item):**
+1. Abertura com o avatar e o apelido da pessoa
+2. **Dias estudados no ano**, com gráfico mês a mês e o melhor mês em dourado
+3. **Maior ofensiva do ano** e a ofensiva de hoje
+4. **Palavras estudadas** na Lição do dia (5 por lição), separadas por idioma
+5. **Tópicos de gramática concluídos**, por idioma (só aparece se tiver pelo menos 1)
+6. **XP total e liga**, o mesmo número que aparece no perfil
+7. **Perfil do ano**: Inabalável 🔥 (ofensiva de 30+ dias), Maratonista 🏃 (100+ dias), Poliglota em construção 🌍 (2+ idiomas), Mestre da gramática 📚 (10+ tópicos), Colecionador de palavras 🧠 (100+ palavras) ou Começando com tudo 🌱
+8. **Card final** com o resumo e os botões **Compartilhar no story** (celular: abre o menu de compartilhar com a imagem) ou **Baixar imagem** (computador) e **Ver de novo**
+
+**Imagem pro story:** PNG 1080×1920 nas cores da marca, com os números, o gráfico dos meses, `falautoficial.vercel.app` e `@falautoficial`. Cada aluno que posta divulga o Falaut.
+
+**Como funciona:**
+- Usa só dados que o site já guarda: o calendário da ofensiva (`falareal_streak_all_v1` → `days`), `falaut_licao_{de|en|pt}_v1`, `falareal_gramatica_{de|en|pt}_v1` e o perfil. Nada novo é salvo, e com login os dados vêm da nuvem como sempre.
+- Em janeiro a retrospectiva ainda mostra o ano que passou; de fevereiro em diante, o ano atual.
+- Quem não estudou nada no ano vê "Sua retrospectiva começa hoje 🌱" com um botão que leva pra Lição do dia.
+- Navegação: tocar na direita/esquerda, deslizar no celular ou setas do teclado. Fecha no ✕ ou com Esc.
+- Textos nos 4 idiomas da interface (pt, en, es, de) e troca junto com o seletor de idioma.
+
+### Técnico
+- Novo bloco `<style>` + HTML + `<script>` "v16.3.0 — RETROSPECTIVA" antes do `pwa.js`. Abre também por `window.falautOpenRetro()`.
+- `sw.js`: `CACHE_VERSION` → `falaut-v16.3.0`.
+- Ícones e telas de abertura: `?v=15.3.3` → `?v=16.3.0`, pra os celulares baixarem os ícones atuais.
+
+### ⚠️ Observação (não mudei)
+`totalXPAllLangs()` soma `loadStreak('de') + loadStreak('en') + loadStreak('pt')`, mas desde a v15.0.0 as três devolvem a **mesma** ofensiva global. Resultado: o XP mostrado (perfil, liga, ranking e retrospectiva) é **3×** o XP real. Corrigir faz o XP e a liga de todo mundo cair, então fica pra você decidir.
+
 ## v16.2.0 — 06.12.2026
 
 ### Novo: tela de Configurações (estilo Duolingo)
