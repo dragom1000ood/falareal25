@@ -1,31 +1,26 @@
 # Changelog — Falaut
 
+## v16.5.1 — 14.12.2026
+### Novo: link do Wagzitoo (CEO) → https://linktr.ee/wagzitoo
+Leva pro Linktree com TikTok, YouTube e Instagram. Aparece em 3 lugares, sempre abrindo numa aba nova:
+1. **Rodapé (todas as páginas):** cartão "Wagzitoo · CEO do Falaut — TikTok · YouTube · Instagram", com a foto do mascote e uma seta.
+2. **Aba 1 (E-book):** embaixo do cartão "Leu o e-book?", aparece "Quem escreveu: Wagzitoo, CEO do Falaut — Me segue no TikTok, YouTube e Instagram".
+3. **Configurações → Suporte:** linha nova "Wagzitoo (CEO): TikTok, YouTube, Instagram", logo abaixo do Grupo no WhatsApp.
+
+Textos nos 4 idiomas do site (pt/en/es/de): `ceoName`, `ceoSub`, `stCeo`, `ebAuthor`, `ebAuthorSub`.
+
+**Versão:** 16.5.0 → 16.5.1 (rodapé, Configurações, PWA e `?v=` dos ícones).
+
 ## v16.5.0 — 14.12.2026
 ### Novo: Abas — Aba 1 "📖 E-book grátis" e Aba 2 "📱 App Falaut"
-**Onde:** logo abaixo do menu do topo, com dois botões grandes que ficam sempre visíveis (fixos junto com o menu).
-
-**Aba 1 · E-book grátis:** página só do e-book "Domine Idiomas — Aprenda com Wagnerakr".
-- Capa do livro desenhada em CSS (verde-floresta, borda dourada, selo "GRÁTIS" vermelho, bandeiras 🇩🇪 🇬🇧 🇧🇷). Não precisa de imagem.
-- Mesmo título, lista e formulário de e-mail de antes. O formulário foi movido pra cá e continua mandando pro mesmo Formspree e liberando o botão de download.
-- Embaixo, um cartão "Leu o e-book? Agora treina de verdade." com o botão **📱 Abrir o app →** (leva pra Aba 2) e o botão do grupo do WhatsApp.
-
-**Aba 2 · App Falaut:** é o site de sempre (início, Lição do dia, Ao vivo, progresso, planos, comparação, níveis, FAQ, cadastro). A seção do e-book saiu daqui e agora mora na Aba 1.
-
-**Qual aba abre primeiro:**
-- Visitante novo → **Aba 1 (e-book)**.
-- Quem já fez lição ou tem ofensiva salva, quem abre pelo app instalado (PWA) ou quem já escolheu a Aba 2 antes → abre direto no **app**.
-- A última aba escolhida fica salva no aparelho (`falaut_aba_v1`).
-- Links: `falautoficial.vercel.app/#ebook` abre a Aba 1, bom pra divulgar o e-book no Instagram/bio. Qualquer link interno do app (`#licao`, `#preco`, "Quero testar"…) troca pra Aba 2 sozinho.
-- A aba é escolhida antes de a página aparecer, então não pisca.
-
-**Ajuste junto:** ao pular pra uma seção (ex.: "Quero testar" → Lição do dia), o título não fica mais escondido atrás do menu do topo (`scroll-margin-top`).
-
-**Textos novos** nos 4 idiomas do site (pt/en/es/de): `tabEbook`, `tabApp`, `ebBridgeTitle`, `ebBridgeSub`, `ebBridgeBtn`.
-
-**Versão:** 16.4.0 → 16.5.0 no rodapé, em Configurações, no cabeçalho do PWA e nos `?v=` dos ícones.
+- Aba 1: página do e-book com capa desenhada, formulário de e-mail e o cartão "Leu o e-book? → Abrir o app".
+- Aba 2: o site/app de sempre (a seção do e-book foi pra Aba 1).
+- Visitante novo abre no e-book. Quem já estudou, quem usa o PWA ou quem escolheu o app antes abre no app. A escolha fica salva (`falaut_aba_v1`).
+- O link `/#ebook` abre a Aba 1, e os links internos do app trocam pra Aba 2 sozinhos.
+- Ao pular pra uma seção, o título não fica mais escondido atrás do menu.
 
 ## v16.4.0 — 14.12.2026
 ### Novo: "Ouvir e escolher" e "Ouvir e escrever" na Lição do dia (#licao)
-- O quiz mistura 4 tipos de pergunta: Como se diz?, O que significa?, **Ouça e escolha a palavra certa** e **Ouça e escreva** (2× por lição).
-- Ouvir e escrever: teclas ä ö ü ß / á ã ç…, 💡 Dica e correção tolerante (maiúscula, acento/trema, artigo, 1 letra). Se errar, as letras erradas aparecem em vermelho, o áudio repete devagar e a pergunta volta no fim da fila.
-- Ofensiva e XP iguais a antes. Funciona nas trilhas DE/EN/PT, com textos nos 4 idiomas do site.
+- O quiz mistura 4 tipos de pergunta: Como se diz?, O que significa?, Ouça e escolha a palavra certa e Ouça e escreva (2× por lição).
+- Ouvir e escrever: teclas ä ö ü ß / á ã ç…, 💡 Dica e correção tolerante (maiúscula, acento/trema, artigo, 1 letra).
+- Ofensiva e XP iguais a antes. Funciona nas trilhas DE/EN/PT.
