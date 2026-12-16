@@ -1,5 +1,27 @@
 # Changelog — Falaut
 
+## v16.5.3 — 16.12.2026
+### Corrigido: plano pago não era liberado e "Excluir conta" dava erro
+- `plano.js`, `stripe-webhook.js`, `excluir-conta.js` e `_assinantes.js` agora ficam na pasta **`api/`**. Na raiz, a Vercel não os executa, e os endereços davam 404.
+- `/api/stripe-webhook`: recebe o aviso do Stripe e grava quem pagou.
+- `/api/plano`: no login, libera o plano pelo e-mail do pagamento.
+- `/api/excluir-conta`: Configurações → Excluir conta.
+- As cópias antigas desses 4 arquivos na raiz podem ser apagadas.
+
+**Versão:** 16.5.2 → 16.5.3 (rodapé, Configurações, PWA, `?v=` dos ícones, `sw.js`).
+
+## v16.5.2 — 16.12.2026
+### Corrigido: às vezes o áudio não tocava
+Onde: Lição do dia (#licao), "Ouvir este nível" e os exemplos dos 4 níveis.
+- **Voz online travada:** se a voz não começar em 2,5 s, o app tenta sozinho a voz do aparelho e depois a voz padrão. Antes ficava mudo.
+- **Toques rápidos:** só o último toque fala. Antes a palavra repetia ou era engolida.
+- **iPhone:** o desbloqueio do som não é mais cancelado pelo próprio primeiro toque, e a fala sai direto no toque.
+- **Voltar pro app** (tela bloqueada, outro app): a fila de voz é limpa.
+- **Aviso na tela:** se nada funcionar, aparece uma mensagem com o que fazer (pt/en/es/de).
+- **mp3 que não existem:** os níveis procuravam arquivos em `/audio` que dão 404. Agora usam a voz direto. Quando subir os mp3, troque `TEM_MP3` pra `true` no index.html.
+
+**Versão:** 16.5.1 → 16.5.2 (rodapé, Configurações, PWA, `?v=` dos ícones). `sw.js`: cache 16.3.0 → 16.5.2.
+
 ## v16.5.1 — 14.12.2026
 ### Novo: link do Wagzitoo (CEO) → https://linktr.ee/wagzitoo
 Leva pro Linktree com TikTok, YouTube e Instagram. Aparece em 3 lugares, sempre abrindo numa aba nova:
