@@ -1,5 +1,5 @@
 /* ============================================================
-   Falaut — Service Worker  (v16.5.3)
+   Falaut — Service Worker  (v16.5.4)
    ============================================================
 
    ÚNICA COISA QUE VOCÊ PRECISA MEXER A CADA DEPLOY:
@@ -28,7 +28,7 @@
    embaixo do usuário no meio de um exercício.
    ============================================================ */
 
-const CACHE_VERSION = 'falaut-v16.5.3';
+const CACHE_VERSION = 'falaut-v16.5.4';
 const OFFLINE_URL   = '/offline.html';
 const NAV_TIMEOUT   = 4000;
 

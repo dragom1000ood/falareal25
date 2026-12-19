@@ -1,5 +1,20 @@
 # Changelog — Falaut
 
+## v16.5.4 — 19.12.2026
+### Mudado: texto da seção do e-book (Aba 1) — menos cara de venda
+Onde: Aba 1 (#aba-ebook) e o nome da própria aba, nas 4 línguas da interface (pt/en/es/de).
+- **Aba:** "📖 E-book grátis" → "📖 O e-book".
+- **Kicker:** "Presente grátis" → "Pra começar ou continuar".
+- **Título:** "Pra começar o estudo — ou continuar de onde você está".
+- **Texto:** "Um e-book que um brasileiro escreveu a partir das próprias experiências estudando idiomas: o que deu errado, o que deu certo e o que ele faria de novo."
+- **Lista:** sem "estratégias testadas" nem "10 frases motivacionais"; agora fala do que funcionou na prática, do checklist diário e de quem escreveu.
+- **Botão:** "Quero meu e-book grátis" → "Receber o e-book".
+- **Nota do formulário:** "É de graça: o e-mail é só pra te enviar o arquivo."
+- **Capa ilustrada:** selo "GRÁTIS" → "DE UM BR".
+- Formulário, Formspree e download do PDF continuam iguais.
+
+**Versão:** 16.5.3 → 16.5.4 (rodapé, Configurações, PWA, `?v=` dos ícones, `sw.js`).
+
 ## v16.5.3 — 16.12.2026
 ### Corrigido: plano pago não era liberado e "Excluir conta" dava erro
 - `plano.js`, `stripe-webhook.js`, `excluir-conta.js` e `_assinantes.js` agora ficam na pasta **`api/`**. Na raiz, a Vercel não os executa, e os endereços davam 404.
