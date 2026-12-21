@@ -1,5 +1,5 @@
 /* ============================================================
-   Falaut — Service Worker  (v16.5.4)
+   Falaut — Service Worker  (v16.6.0)
    ============================================================
 
    ÚNICA COISA QUE VOCÊ PRECISA MEXER A CADA DEPLOY:
@@ -28,31 +28,43 @@
    embaixo do usuário no meio de um exercício.
    ============================================================ */
 
-const CACHE_VERSION = 'falaut-v16.5.4';
+const CACHE_VERSION = 'falaut-v16.6.0';
 const OFFLINE_URL   = '/offline.html';
 const NAV_TIMEOUT   = 4000;
 
-const PRECACHE = [
-  '/',
+// Sem estes o app não abre offline: se um falhar, a versão nova NÃO instala
+// e a antiga continua valendo (o navegador tenta de novo sozinho).
+const ESSENCIAL = [
   '/index.html',
   '/offline.html',
+  '/pwa.js',
+  '/falaut-supabase.js',
+  '/falaut-fontes.css'
+];
+// Estes são baixados junto, mas se um faltar o resto continua.
+const EXTRA = [
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
-  '/apple-touch-icon.png'
+  '/apple-touch-icon.png',
+  '/favicon-32.png',
+  '/mascote.webp',
+  '/mascote-cabeca.webp',
+  '/domine-idiomas-aprenda-com-wagnerakr.pdf',
+  '/termos.html',
+  '/privacidade.html',
+  '/impressum.html',
+  '/reembolso.html'
 ];
 
 /* ---------- install ---------- */
 self.addEventListener('install', (event) => {
+  const novo = (url) => new Request(url, { cache: 'reload' });
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) =>
-      // um a um: se um arquivo faltar, o resto ainda é cacheado
-      Promise.all(
-        PRECACHE.map((url) =>
-          cache.add(new Request(url, { cache: 'reload' })).catch(() => null)
-        )
-      )
-    )
+    caches.open(CACHE_VERSION).then(async (cache) => {
+      await cache.addAll(ESSENCIAL.map(novo));
+      await Promise.all(EXTRA.map((url) => cache.add(novo(url)).catch(() => null)));
+    })
   );
   // sem skipWaiting aqui — quem decide é o usuário (ver pwa.js)
 });
@@ -90,15 +102,19 @@ function timeout(ms) {
 
 async function handleNavigate(event) {
   const cache = await caches.open(CACHE_VERSION);
+  // v16.6.0: cada página é guardada no seu próprio endereço. Antes, abrir
+  // /termos.html gravava os Termos por cima do app, e offline abria a página errada.
+  const path = new URL(event.request.url).pathname;
+  const chave = path === '/' ? '/index.html' : path;
   try {
     const preload = event.preloadResponse ? await event.preloadResponse : null;
     const res = preload || (await Promise.race([fetch(event.request), timeout(NAV_TIMEOUT)]));
-    if (res && res.ok) cache.put('/index.html', res.clone());
+    if (res && res.ok && !res.redirected) event.waitUntil(cache.put(chave, res.clone()));
     return res;
   } catch (e) {
     return (
-      (await cache.match(event.request)) ||
-      (await cache.match('/index.html')) ||
+      (await cache.match(chave)) ||
+      (chave === '/index.html' ? null : await cache.match(OFFLINE_URL)) ||
       (await cache.match(OFFLINE_URL)) ||
       new Response('Offline', { status: 503, statusText: 'Offline' })
     );
@@ -116,7 +132,9 @@ async function handleAsset(request) {
       return res;
     })
     .catch(() => null);
-  return cached || (await network) || new Response('', { status: 504 });
+  return cached || (await network) ||
+    // sem rede: aceita o mesmo arquivo com outro ?v=
+    (await cache.match(request, { ignoreSearch: true })) || new Response('', { status: 504 });
 }
 
 /* ---------- fetch ---------- */

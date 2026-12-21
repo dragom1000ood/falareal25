@@ -461,19 +461,55 @@
   }
 
   /* ---------- 5. estado da conexão ---------- */
+  // v16.6.0: textos na língua da interface
+  var TX = {
+    pt: { off: 'Modo offline.', offTxt: 'Pode estudar normal. Seu progresso fica salvo no aparelho.',
+          ok: 'Pronto pra usar offline.', okTxt: 'Agora o Falaut abre mesmo sem internet.', on: 'De volta online.' },
+    en: { off: 'Offline mode.', offTxt: 'Keep studying as usual. Your progress is saved on this device.',
+          ok: 'Ready to use offline.', okTxt: 'Falaut now opens even without internet.', on: 'Back online.' },
+    es: { off: 'Modo sin conexión.', offTxt: 'Puedes estudiar igual. Tu progreso queda guardado en el dispositivo.',
+          ok: 'Listo para usar sin conexión.', okTxt: 'Ahora Falaut se abre incluso sin internet.', on: 'De nuevo en línea.' },
+    de: { off: 'Offline-Modus.', offTxt: 'Du kannst ganz normal lernen. Dein Fortschritt bleibt auf dem Gerät gespeichert.',
+          ok: 'Bereit für offline.', okTxt: 'Falaut öffnet sich jetzt auch ohne Internet.', on: 'Wieder online.' }
+  };
+  function tx() {
+    var sel = document.getElementById('site-lang-select');
+    return TX[(sel && sel.value) || (document.documentElement.lang || 'pt').slice(0, 2)] || TX.pt;
+  }
+
+  // avisa uma vez só, quando tudo terminou de baixar
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.ready.then(function () {
+      try {
+        if (localStorage.getItem('falaut_offline_pronto')) return;
+        localStorage.setItem('falaut_offline_pronto', '1');
+      } catch (e) { return; }
+      setTimeout(function () {
+        toast({ html: '<strong style="color:' + C.gold + '">' + tx().ok + '</strong><br>' + tx().okTxt, autoCloseMs: 5000 });
+      }, 1500);
+    });
+  }
+  // app instalado: pede pro aparelho não apagar os dados guardados
+  if (isStandalone && navigator.storage && navigator.storage.persist) {
+    navigator.storage.persist().catch(function () {});
+  }
+
   var offlineToastClose = null;
-  window.addEventListener('offline', function () {
+  function avisarOffline() {
     if (offlineToastClose) return;
     offlineToastClose = toast({
-      html: '<strong style="color:' + C.brick +
-            '">Sem conexão.</strong> Você continua vendo a última versão salva.',
-      dismissible: true
+      html: '<strong style="color:' + C.gold +
+            '">' + tx().off + '</strong> ' + tx().offTxt,
+      autoCloseMs: 7000
     });
-  });
+  }
+  window.addEventListener('offline', avisarOffline);
+  // abriu o app já sem internet
+  window.addEventListener('load', function () { if (navigator.onLine === false) avisarOffline(); });
   window.addEventListener('online', function () {
     if (offlineToastClose) { offlineToastClose(); offlineToastClose = null; }
     toast({
-      html: '<strong style="color:' + C.gold + '">De volta online.</strong>',
+      html: '<strong style="color:' + C.gold + '">' + tx().on + '</strong>',
       dismissible: false,
       autoCloseMs: 2600
     });

@@ -1,5 +1,24 @@
 # Changelog — Falaut
 
+## v16.6.0 — 21.12.2026
+### Novo: modo offline
+Onde: site inteiro. Depois da primeira visita com internet, o app abre e funciona sem rede.
+- **Tudo baixado de uma vez** (`sw.js`): app, fontes, login, mascote, e-book e páginas legais. Se um arquivo essencial falhar, a versão antiga continua valendo.
+- **Fontes e login no próprio site:** `falaut-fontes.css` e `falaut-supabase.js` (antes vinham do Google e do jsDelivr).
+- **Conta lembrada:** sem internet, a pessoa continua aparecendo logada.
+- **Plano pago offline por 14 dias** desde a última confirmação. Se o servidor responder que o plano acabou, o acesso sai na hora. Pra mudar o prazo: `PLANO_DIAS_OFFLINE` no index.html.
+- **Progresso:** fica no aparelho e se junta com o da nuvem quando a internet volta.
+- **Avisos** (`pwa.js`): "Pronto pra usar offline", "Modo offline" e "De volta online", em pt/en/es/de. O ranking avisa que precisa de internet.
+- **Voz:** offline usa a voz instalada no celular.
+
+### Corrigido
+- **Página errada offline:** abrir Termos, Privacidade etc. gravava essa página por cima do app salvo.
+- **Pasta `api/`:** `plano.js`, `excluir-conta.js`, `stripe-webhook.js` e `_assinantes.js` estavam só na raiz do GitHub. Precisam estar dentro de `api/`.
+- **Sair da conta sem internet** agora funciona.
+- **Privacidade:** texto sobre Google Fonts atualizado (as fontes agora são locais).
+
+**Versão:** 16.5.4 → 16.6.0 (rodapé, Configurações, PWA, `?v=` dos ícones, `sw.js`).
+
 ## v16.5.4 — 19.12.2026
 ### Mudado: texto da seção do e-book (Aba 1) — menos cara de venda
 Onde: Aba 1 (#aba-ebook) e o nome da própria aba, nas 4 línguas da interface (pt/en/es/de).

@@ -1,0 +1,23 @@
+FALAUT v16.6.0 - COMO SUBIR
+
+Comece pela api. Depois suba a raiz toda de uma vez, no mesmo commit.
+
+1) PASTA api
+   No GitHub, ABRA a pasta "api" (toque nela).
+   So depois: Add file > Upload files > os 4 arquivos de "2-pasta-api".
+   Confira: o endereco deve ficar api/plano.js, e nao plano.js.
+
+2) RAIZ
+   Volte pra pagina inicial do repositorio.
+   Add file > Upload files > os 9 arquivos de "1-raiz", todos juntos.
+
+3) TESTE
+   Abra o site com internet e espere "Pronto pra usar offline".
+   Feche, ligue o modo aviao e abra de novo.
+
+4) PAGAMENTO (confira uma vez)
+   Vercel > Settings > Environment Variables:
+     STRIPE_WEBHOOK_SECRET e SUPABASE_SERVICE_ROLE_KEY
+   Stripe > Webhooks: o endereco deve ser
+     https://falautoficial.vercel.app/api/stripe-webhook
+   Detalhes: SETUP-PAGAMENTO.md no GitHub.
