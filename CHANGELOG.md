@@ -1,5 +1,35 @@
 # Changelog — Falaut
 
+## v16.7.2 — 24.12.2026
+### Mudado: personagens de Natal recortados + cartão de Feliz Natal
+- **Topo da aba App:** entrou a ilustração recortada (sem fundo), com o F do Falaut no moletom (`mascote-natal.webp`). Fica até 06/01.
+- **Aba E-book:** cartão "Feliz Natal" logo abaixo do e-book em 4 versões (pt/en/es/de). Troca junto com o idioma do site (`cartao-natal-pt.webp`, `-en`, `-es`, `-de`). Fica até 31/12.
+- O símbolo ® foi retirado do cartão na versão do site.
+
+**Versão:** 16.7.1 → 16.7.2 (rodapé, Configurações, PWA, `?v=` dos ícones, `sw.js`).
+
+## v16.7.1 — 24.12.2026
+### Mudado: imagem de Natal no topo da aba App
+- **Saiu** o gorro desenhado por cima do mascote.
+- **Entrou** a ilustração natalina só com os personagens (ele e o esquilo), sem nome (`mascote-natal.webp`, na raiz). Aparece só nas datas do tema; em 07/01 volta o mascote normal sozinho.
+- Se o arquivo da imagem faltar no servidor, o site mostra o mascote normal.
+- A imagem também é guardada pro modo offline (`sw.js`).
+
+**Versão:** 16.7.0 → 16.7.1 (rodapé, Configurações, PWA, `?v=` dos ícones, `sw.js`).
+
+## v16.7.0 — 24.12.2026
+### Novo: tema de Natal (liga e desliga sozinho)
+Onde: topo do site, nas duas abas (E-book e App). Fica no ar de **24/12/2026 a 06/01/2027**; no dia 07/01 o site volta ao normal sem precisar subir nada.
+- **Luzinhas** embaixo do menu, piscando devagar nas cores da marca.
+- **Neve leve** só no topo da página e atrás do texto. O botão do floco (❄) liga e desliga, e o aparelho lembra a escolha.
+- **Cartão com a palavra do dia:** uma palavra de fim de ano por dia (14 no total), com botão de ouvir. Segue o idioma que a pessoa está aprendendo (de/en/pt) e traduz pra língua da interface (pt/en/es/de).
+- **Saudação que muda com a data:** Feliz Natal (24 a 26/12), Boas festas (27 a 31/12), Feliz Ano-Novo (01 a 06/01).
+- **Gorro de Natal no mascote** do topo da aba App. A imagem original não foi alterada.
+- Quem usa "reduzir movimento" no celular vê o tema parado e sem neve.
+- **Pra usar no ano que vem:** trocar as duas datas em `FALAUT_NATAL`, logo depois do `<body>` no index.html.
+
+**Versão:** 16.6.0 → 16.7.0 (rodapé, Configurações, PWA, `?v=` dos ícones, `sw.js`).
+
 ## v16.6.0 — 21.12.2026
 ### Novo: modo offline
 Onde: site inteiro. Depois da primeira visita com internet, o app abre e funciona sem rede.
