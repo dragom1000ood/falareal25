@@ -1,5 +1,19 @@
 # Changelog — Falaut
 
+## v16.8.0 — 25.12.2026
+### Novo: frase do dia (a pessoa escreve uma frase de 5 palavras)
+Onde: aba App, Lição do dia (`#licao`), logo depois do teste das 5 palavras.
+- **1. Conhecer:** as 5 palavras da frase aparecem com tradução. Tocar numa palavra faz ela falar.
+- **2. Ouvir e escrever:** a pessoa ouve e escreve cada palavra pequena, e a frase vai se preenchendo. As palavras que ela já treinou na lição entram prontas.
+- **3. Formar a frase:** ela escreve a frase inteira, com a tradução na tela e o áudio (normal e devagar).
+- **Correção palavra por palavra:** mostra o que faltou e avisa quando só a ordem está errada. Maiúscula, acento/trema e uma letra trocada passam, com aviso.
+- **Depois de 2 erros** a frase aparece e dá pra tentar de novo ou terminar. O botão Dica revela uma palavra por vez.
+- **30 frases por idioma** (alemão, inglês e português), uma pra cada lição. Pra editar: `FRASES` no index.html.
+- A ofensiva 🔥 agora conta depois da frase. A frase também aparece na tela de lição feita.
+- Textos da seção trocados de "2 minutos" pra "5 palavras + 1 frase" (pt/en/es/de).
+
+**Versão:** 16.7.2 → 16.8.0 (rodapé, Configurações, PWA, `?v=` dos ícones, `sw.js`).
+
 ## v16.7.2 — 24.12.2026
 ### Mudado: personagens de Natal recortados + cartão de Feliz Natal
 - **Topo da aba App:** entrou a ilustração recortada (sem fundo), com o F do Falaut no moletom (`mascote-natal.webp`). Fica até 06/01.
