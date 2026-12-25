@@ -1,5 +1,19 @@
 # Changelog — Falaut
 
+## v16.9.0 — 25.12.2026
+### Novo: treino do dia (escolher e escrever se revezam)
+Onde: aba App, Lição do dia (`#licao`). O treino muda a cada lição, então quem faz uma por dia vê um diferente todo dia:
+- **👆 Só escolher:** as 5 palavras são de tocar na resposta certa. No final, a pessoa monta a frase tocando nas palavras. Não digita nada.
+- **👆✍️ Escolher e escrever:** 3 palavras de escolher, depois 2 de ouvir e escrever. Monta a frase e depois escreve ela inteira.
+- **✍️👆 Escrever e escolher:** 2 palavras de ouvir e escrever, depois 3 de escolher. Escreve as palavras da frase e depois monta.
+- **Montar a frase (exercício novo):** a pessoa ouve a frase e toca nas palavras na ordem. Tem 2 palavras a mais pra confundir. Tocar numa palavra já usada tira ela. Depois de 2 erros a frase aparece e dá pra seguir.
+- **A tela inicial mostra o treino de hoje**, e a tela de lição feita mostra o de amanhã.
+- **Errou uma palavra:** ela volta no fim do grupo dela (escolher ou escrever), sem misturar os dois.
+- **Depois das 30 lições** a rotação anda um passo, e a mesma lição volta com outro treino.
+- Textos em pt/en/es/de. Pra mudar a ordem: `ROTACAO` no index.html. Pra mudar o que cai em cada treino: `TREINO`.
+
+**Versão:** 16.8.0 → 16.9.0 (rodapé, Configurações, PWA, `?v=` dos ícones, `sw.js`).
+
 ## v16.8.0 — 25.12.2026
 ### Novo: frase do dia (a pessoa escreve uma frase de 5 palavras)
 Onde: aba App, Lição do dia (`#licao`), logo depois do teste das 5 palavras.
