@@ -1,5 +1,5 @@
 /* ============================================================
-   Falaut — Service Worker  (v16.10.0)
+   Falaut — Service Worker  (v16.9.2)
    ============================================================
 
    ÚNICA COISA QUE VOCÊ PRECISA MEXER A CADA DEPLOY:
@@ -28,7 +28,7 @@
    embaixo do usuário no meio de um exercício.
    ============================================================ */
 
-const CACHE_VERSION = 'falaut-v16.10.0';
+const CACHE_VERSION = 'falaut-v16.9.2';
 const OFFLINE_URL   = '/offline.html';
 const NAV_TIMEOUT   = 4000;
 
@@ -49,7 +49,7 @@ const EXTRA = [
   '/apple-touch-icon.png',
   '/favicon-32.png',
   '/mascote.webp',
-  '/mascote-natal.webp?v=16.10.0',
+  '/mascote-natal.webp?v=16.9.2',
   '/mascote-cabeca.webp',
   '/domine-idiomas-aprenda-com-wagnerakr.pdf',
   '/termos.html',
