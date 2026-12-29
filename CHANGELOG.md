@@ -1,5 +1,27 @@
 # Changelog — Falaut
 
+## v16.11.0 — 29.12.2026
+### Novo: mini teste de nível no topo
+Onde: aba App, logo depois do texto de apresentação (`#teste-nivel`).
+- **Até 8 perguntas** de completar a frase, 2 por nível (A1, A2, B1, B2), com perguntas próprias pra alemão, inglês e português. Tem a opção "Não sei".
+- **Para sozinho:** quem erra as 2 perguntas de um nível já vê o resultado.
+- **Resultado:** 0 a 2 acertos = A1, 3 a 4 = A2, 5 a 6 = B1, 7 a 8 = B2. A1 vai pra Lição do dia; os outros abrem a trilha de gramática no nível certo.
+- **Fica salvo** (`falaut_nivel_v1`) e dá pra refazer. Textos em pt/en/es/de. Pra editar as perguntas: `NIVEL` no index.html.
+- O botão "Quero testar" da barra do topo (computador) leva pro teste.
+- Os botões "Quero testar agora" e "ver os 4 níveis" saíram do topo: o teste ocupa esse lugar.
+
+### Mudado: frase do topo
+- Agora é "Você estudou alemão. Aí o alemão respondeu. Und du so: „Wie bitte?“", com versão pra inglês e português, nos 4 idiomas do site.
+
+**Versão:** 16.10.1 → 16.11.0 (rodapé, Configurações, PWA, `?v=` dos ícones, `sw.js`).
+
+## v16.10.1 — 29.12.2026
+### Mudado: apresentação de volta ao topo
+- **Aba App:** a página começa de novo com "O alemão que te ensinam pra prova" e o mascote. A Lição do dia (`#licao`) vem depois da apresentação, com o título e o texto de antes.
+- **Continuam da v16.10.0:** a primeira palavra já aberta pra quem nunca estudou, a linha de emojis e o convite no fim da lição.
+
+**Versão:** 16.10.0 → 16.10.1 (rodapé, Configurações, PWA, `?v=` dos ícones, `sw.js`).
+
 ## v16.10.0 — 29.12.2026
 ### Novo: lição no topo e convite no fim
 - **Lição no topo:** na aba App, a Lição do dia (`#licao`) agora vem antes de tudo. O texto de apresentação, o mascote e o grupo ficam logo abaixo dela.
