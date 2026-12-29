@@ -1,5 +1,15 @@
 # Changelog — Falaut
 
+## v16.9.1 — 27.12.2026
+### Retirado: Retrospectiva do aluno
+- **Lição do dia (`#licao`):** saiu o botão "Sua Retrospectiva".
+- **Configurações → Perfil:** saiu a linha "Minha Retrospectiva".
+- **Tela da retrospectiva:** saiu por inteiro (slides, imagem pra compartilhar e textos em pt/en/es/de).
+- **Link `/#retrospectiva`:** quem abrir um link antigo cai na aba App normal.
+- Ofensiva, lições, XP e progresso dos alunos não mudam: a retrospectiva só lia esses dados.
+
+**Versão:** 16.9.0 → 16.9.1 (rodapé, Configurações, PWA, `?v=` dos ícones, `sw.js`).
+
 ## v16.9.0 — 25.12.2026
 ### Novo: treino do dia (escolher e escrever se revezam)
 Onde: aba App, Lição do dia (`#licao`). O treino muda a cada lição, então quem faz uma por dia vê um diferente todo dia:
