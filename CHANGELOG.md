@@ -1,5 +1,19 @@
 # Changelog — Falaut
 
+## v16.10.0 — 29.12.2026
+### Novo: lição no topo e convite no fim
+- **Lição no topo:** na aba App, a Lição do dia (`#licao`) agora vem antes de tudo. O texto de apresentação, o mascote e o grupo ficam logo abaixo dela.
+- **Primeira visita:** quem nunca estudou já vê a primeira palavra, com "Ouvir" e "Próxima", sem tela de entrada.
+- **Quem já estuda:** as 5 palavras escondidas viraram uma linha de emojis, e o botão "Começar lição" ficou mais perto do topo.
+- **Convite no fim da lição:** "Gostou? Salve sua ofensiva", com "Criar conta e salvar" (abre a janela já em Criar conta) e o link do grupo do WhatsApp.
+- **Quem já tem conta** vê só o convite do grupo. Quem já tocou no link do grupo não vê esse link de novo naquele aparelho (`falaut_grupo_ok`).
+- Textos em pt/en/es/de.
+
+### Corrigido
+- Aviso de ofensiva em risco dizia "1 dias". Com 1 dia, agora ele não mostra o número.
+
+**Versão:** 16.9.2 → 16.10.0 (rodapé, Configurações, PWA, `?v=` dos ícones, `sw.js`).
+
 ## v16.9.2 — 29.12.2026
 ### Corrigido: cabeçalho cortado no celular e no tablet
 Onde: barra do topo, nas duas abas.
