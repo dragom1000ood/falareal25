@@ -1,5 +1,14 @@
 # Changelog — Falaut
 
+## v16.13.0 — 30.12.2026
+### Mudado: preços mais limpos
+- **Na página (`#preco`):** fica só o plano Grátis, com o aviso dos 7 dias e o botão "Ver os planos pagos, a partir de €19/mês".
+- **Tela de planos (`#planos`):** abre à parte com Grátis, Básico e Premium, o aviso dos 7 dias e a nota de Fundador/Anual. "Voltar", ou o voltar do celular, devolve a pessoa ao ponto onde estava.
+- Os links "Ver planos" dos recursos travados abrem direto a tela de planos. No celular, o Básico aparece primeiro nela.
+- O link `/#planos` abre essa tela direto. Textos novos em pt/en/es/de. Preços e links de pagamento não mudaram.
+
+**Versão:** 16.12.0 → 16.13.0 (rodapé, Configurações, PWA, `?v=` das imagens, `sw.js`).
+
 ## v16.12.0 — 30.12.2026
 ### Retirado: tema de Natal
 - Saíram a neve, as luzinhas, a árvore com a palavra do dia, o cartão de Feliz Natal da aba E-book e o mascote com gorro.
