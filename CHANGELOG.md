@@ -1,5 +1,29 @@
 # Changelog — Falaut
 
+## v16.12.0 — 30.12.2026
+### Retirado: tema de Natal
+- Saíram a neve, as luzinhas, a árvore com a palavra do dia, o cartão de Feliz Natal da aba E-book e o mascote com gorro.
+
+### Novo: Feliz Ano-Novo
+Onde: no alto das duas abas (`#ano-novo`).
+- Cartão com o cumprimento no idioma que a pessoa estuda, botão de ouvir e uma mensagem pra 2027, nos 4 idiomas do site.
+- Em alemão, até 31/12 aparece "Guten Rutsch!" e, a partir de 01/01, "Frohes neues Jahr!".
+- Some sozinho depois de 06/01/2027. Datas em `FALAUT_ANO`, logo abaixo do `<body>`.
+
+### Novo: ilustrações do Wagizitoo e do Mini Wagizitoo
+- `falaut-topo.webp`: topo da aba App, no lugar do mascote antigo.
+- `mini-livro.webp`: aba E-book, no convite "Leu o e-book? Agora treina de verdade."
+- `mini-parabens.webp`: tela de fim da lição.
+- `falaut-oi.webp`: seção do e-mail, no fim da página.
+- `falaut-rosto.webp`: rosto redondo na lição e nas faixas do CEO.
+
+### Corrigido
+- **Aba E-book:** em celular estreito, o texto e o formulário passavam da borda da tela. Agora respeitam a margem.
+
+**Pode apagar do GitHub (opcional):** `mascote-cabeca.webp`, `mascote-natal.webp` e os quatro `cartao-natal-*.webp`.
+
+**Versão:** 16.11.0 → 16.12.0 (rodapé, Configurações, PWA, `?v=` dos ícones, `sw.js`).
+
 ## v16.11.0 — 29.12.2026
 ### Novo: mini teste de nível no topo
 Onde: aba App, logo depois do texto de apresentação (`#teste-nivel`).
